@@ -217,7 +217,7 @@ function formatLastUpdatedDate(value) {
   if (!value || typeof value !== "string") return "";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "";
-  return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", year: "numeric" }).format(date).replace(/^([A-Za-z]{3}) /, "$1. ");
+  return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }).format(date).replace(/^([A-Za-z]{3}) /, "$1. ");
 }
 
 function filmSection(title, content) {

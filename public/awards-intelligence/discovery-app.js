@@ -198,7 +198,7 @@ function formatLastUpdatedDate(value) {
   if (!value || typeof value !== "string") return "";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "";
-  return new Intl.DateTimeFormat(undefined, { month: "long", day: "numeric", year: "numeric" }).format(date);
+  return new Intl.DateTimeFormat(undefined, { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }).format(date);
 }
 
 function nowInFocus(spotlight) {
@@ -368,7 +368,7 @@ function renderAwardsIntelligence() {
         <div class="awards-stage-card" aria-label="Current forecast stage">
           <strong>${escapeHtml(stage.shortLabel)}</strong>
           <span>${escapeHtml(stage.detail)}</span>
-          ${stage.updated ? `<small>Updated ${escapeHtml(stage.updated)}</small>` : ""}
+          ${stage.dataRefreshed ? `<small>Data refreshed ${escapeHtml(stage.dataRefreshed)}</small>` : ""}
         </div>
       </div>
       ${leader ? awardsLeaderHero(leader) : emptyState("No public Best Picture forecast yet.", "Awards Intelligence will appear here when public-rankable contenders are available.")}
@@ -1541,12 +1541,13 @@ function awardsMarker(source, variant = "") {
 
 function publicForecastStage(item) {
   const ai = awardsIntelligenceForItem(item);
-  const updated = formatLastUpdatedDate(ai.ranking_last_updated_at || state.homepage?.metadata?.last_updated);
+  const dataRefreshed = formatLastUpdatedDate(state.homepage?.metadata?.last_updated);
   return {
     label: "Early Season Forecast",
     shortLabel: "Early Season",
     detail: "Release profiles and early festival signals carry more weight before precursor awards arrive.",
-    updated,
+    dataRefreshed,
+    forecastUpdated: formatLastUpdatedDate(ai.ranking_last_updated_at),
   };
 }
 
