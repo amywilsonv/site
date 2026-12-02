@@ -68,7 +68,9 @@
   "film_identity": {
     "backdrop": "",
     "canonical_film_id": "festival-f07e04587a8fd18d166f58ad",
-    "country": [],
+    "country": [
+      "CO"
+    ],
     "genres": [
       "Fantasy",
       "History",
@@ -111,11 +113,11 @@
     "source_data_date": "2026-08-15"
   },
   "performance": {
-    "tmdb_popularity": 0.1196
+    "tmdb_popularity": 0.1575
   },
   "ratings": {
     "tmdb": {
-      "popularity": 0.1196
+      "popularity": 0.1575
     }
   },
   "related": {

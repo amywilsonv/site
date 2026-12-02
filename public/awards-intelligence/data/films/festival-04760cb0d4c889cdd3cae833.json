@@ -68,7 +68,9 @@
   "film_identity": {
     "backdrop": "https://image.tmdb.org/t/p/original/nHgvF1SPQCzxzk7ew5IV0cKgFND.jpg",
     "canonical_film_id": "festival-04760cb0d4c889cdd3cae833",
-    "country": [],
+    "country": [
+      "CA"
+    ],
     "genres": [
       "Documentary"
     ],
@@ -76,7 +78,7 @@
     "imdb_id": "tt43696890",
     "language": "en",
     "original_title": "Man in Motion: The Rick Hansen Story",
-    "poster": "",
+    "poster": "https://image.tmdb.org/t/p/original/r3TBTqziQGyJmCFzXrD86RfcJKh.jpg",
     "profile_id": "festival-04760cb0d4c889cdd3cae833",
     "profile_payload_url": "data/films/festival-04760cb0d4c889cdd3cae833.json",
     "profile_url": "film.html?id=festival-04760cb0d4c889cdd3cae833",
@@ -89,7 +91,7 @@
   },
   "media": {
     "backdrop": "https://image.tmdb.org/t/p/original/nHgvF1SPQCzxzk7ew5IV0cKgFND.jpg",
-    "poster": "",
+    "poster": "https://image.tmdb.org/t/p/original/r3TBTqziQGyJmCFzXrD86RfcJKh.jpg",
     "trailer": ""
   },
   "metadata": {
@@ -109,11 +111,11 @@
     "source_data_date": "2026-08-15"
   },
   "performance": {
-    "tmdb_popularity": 0.2151
+    "tmdb_popularity": 0.3166
   },
   "ratings": {
     "tmdb": {
-      "popularity": 0.2151
+      "popularity": 0.3166
     }
   },
   "related": {
@@ -135,9 +137,13 @@
   },
   "talent": {
     "director": "Adrian Buitenhuis",
-    "principal_cast": [],
+    "principal_cast": [
+      "Rick Hansen"
+    ],
     "producers": [],
-    "writers": []
+    "writers": [
+      "Jesse James Miller"
+    ]
   },
   "timeline": {
     "events": [],

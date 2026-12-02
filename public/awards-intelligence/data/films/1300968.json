@@ -311,10 +311,10 @@
   },
   "performance": {
     "box_office": {
-      "budget": 1,
+      "budget": 150000000,
       "currency": "USD",
       "retrieved_at": "2026-07-29",
-      "revenue": 1,
+      "revenue": 418695915,
       "source": "TMDb",
       "source_url": "https://www.themoviedb.org/movie/1300968"
     },
@@ -327,18 +327,18 @@
         "status": "not_yet_rated"
       }
     },
-    "tmdb_popularity": 314.2514,
+    "tmdb_popularity": 276.993,
     "watch_providers": {}
   },
   "ratings": {
     "tmdb": {
-      "popularity": 314.2514,
-      "rating": 7.6,
+      "popularity": 276.993,
+      "rating": 7.7,
       "retrieved_at": "2026-07-29",
       "source": "TMDb",
       "source_url": "https://www.themoviedb.org/movie/1300968",
       "status": "not_yet_rated",
-      "vote_count": 495
+      "vote_count": 518
     }
   },
   "related": {
