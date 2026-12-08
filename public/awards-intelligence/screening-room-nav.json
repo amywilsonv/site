@@ -1,0 +1,9 @@
+{
+  "brand": "Screening Room",
+  "items": [
+    {"key": "discover", "label": "Discover", "href": "/screening-room/#discover"},
+    {"key": "festivals", "label": "Festivals", "href": "/screening-room/#festival-radar"},
+    {"key": "awards", "label": "Awards Intelligence", "href": "/screening-room/awards", "fallback": "/screening-room/#awards-intelligence"}
+  ],
+  "portfolio": {"label": "Amy Wilson", "href": "/"}
+}

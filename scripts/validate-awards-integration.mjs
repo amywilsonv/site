@@ -4,7 +4,7 @@ import { join } from "node:path"
 const root = process.cwd()
 
 const requiredFiles = [
-  "src/app/projects/awards-intelligence/page.tsx",
+  "src/app/(portfolio)/projects/awards-intelligence/page.tsx",
   "public/awards-intelligence/discovery.html",
   "public/awards-intelligence/film.html",
   "public/awards-intelligence/search.html",
@@ -23,9 +23,9 @@ for (const file of requiredFiles) {
   }
 }
 
-const projectPage = read("src/app/projects/awards-intelligence/page.tsx")
-const projectsIndex = read("src/app/projects/page.tsx")
-const homepage = read("src/app/page.tsx")
+const projectPage = read("src/app/(portfolio)/projects/awards-intelligence/page.tsx")
+const projectsIndex = read("src/app/(portfolio)/projects/page.tsx")
+const homepage = read("src/app/(portfolio)/page.tsx")
 const discoveryHtml = read("public/awards-intelligence/discovery.html")
 const filmHtml = read("public/awards-intelligence/film.html")
 const searchHtml = read("public/awards-intelligence/search.html")

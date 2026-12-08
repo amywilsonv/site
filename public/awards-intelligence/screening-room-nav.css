@@ -1,0 +1,56 @@
+.sr-product-header {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 18px;
+  width: min(100%, 1100px);
+  margin: 0 auto;
+  padding: 5px clamp(12px, 3vw, 28px);
+  border-bottom: 1px solid #ded2c7;
+  background: #f8f2ea;
+  color: #34252a;
+  font: 600 .85rem/1.2 var(--font-sans, "Instrument Sans"), Arial, sans-serif;
+}
+.sr-product-header a { color: inherit; text-decoration: none; }
+.sr-product-header a:focus-visible { outline: 2px solid #783747; outline-offset: 2px; }
+.sr-product-header .sr-brand { color: #783747; font: 600 1.14rem Georgia, serif; }
+.sr-product-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
+.sr-product-header nav a { padding: 9px 0 7px; border-bottom: 2px solid transparent; }
+.sr-product-header nav a[aria-current="page"] { border-color: #783747; color: #783747; }
+.sr-product-header .sr-portfolio { margin-left: auto; font-size: .75rem; color: #685952; padding: 8px 0; }
+@media (max-width: 540px) {
+  .sr-product-header nav { order: 3; flex-basis: 100%; }
+  .sr-product-header nav a { padding-block: 8px; }
+}
+
+.sr-editorial-frame {
+  flex: 1;
+  min-width: 0;
+  border-left: clamp(5px, 1.4vw, 22px) solid #780e2d;
+  background: #f7f1e9;
+}
+.sr-product-header.sr-editorial-header {
+  width: 100%;
+  max-width: none;
+  padding: 8px clamp(14px, 3.5vw, 59px);
+  gap: 0 20px;
+  font-family: Arial, sans-serif;
+  background: transparent;
+  border-bottom: 0;
+}
+.sr-editorial-header .sr-brand { color: #780e2d; font-size: clamp(1.11rem, 1.85vw, 1.8rem); }
+.sr-editorial-header > nav { border-left: 1px solid #9e9289; padding-left: 20px; }
+.sr-product-header.sr-editorial-header nav a[aria-current="page"] { border-color: transparent; color: #780e2d; font-weight: 700; }
+.sr-product-header.sr-editorial-header a:focus-visible { outline: 2px solid #780e2d; outline-offset: 3px; }
+.sr-editorial-secondary { margin-left: auto; }
+.sr-editorial-header .sr-portfolio { margin-left: 0; }
+.sr-editorial-main { min-width: 0; }
+@media (max-width: 870px) {
+  .sr-editorial-secondary { flex-basis: 100%; order: 4; margin: 4px 0 0; border-top: 1px solid #ded2c7; }
+  .sr-editorial-header .sr-portfolio { margin-left: auto; }
+}
+@media (max-width: 540px) {
+  .sr-editorial-header > nav { border-left: 0; padding: 1px 0 0; }
+  .sr-editorial-header nav { gap: 0 12px; }
+}

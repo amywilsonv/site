@@ -1374,6 +1374,7 @@ function setRoute(route, options = {}) {
     renderAbout();
   }
   restoreReturnStateIfRequested();
+  window.dispatchEvent(new Event("screening-room:route"));
 }
 
 function routeFromLocation() {
