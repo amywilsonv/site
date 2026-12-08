@@ -278,7 +278,8 @@
   },
   "media": {
     "backdrop": "https://image.tmdb.org/t/p/original/7tT2w75p69nll5PvALpWFCYx5dU.jpg",
-    "poster": "https://image.tmdb.org/t/p/original/9PIhQqqI6Q4a5YjwMjxvzZcPJhf.jpg"
+    "poster": "https://image.tmdb.org/t/p/original/9PIhQqqI6Q4a5YjwMjxvzZcPJhf.jpg",
+    "trailer": "https://www.youtube.com/watch?v=pDFKv81BxFU"
   },
   "metadata": {
     "algorithm_version": "phase5b",
@@ -301,12 +302,12 @@
         "status": "not_yet_rated"
       }
     },
-    "tmdb_popularity": 20.8972,
+    "tmdb_popularity": 20.5279,
     "watch_providers": {}
   },
   "ratings": {
     "tmdb": {
-      "popularity": 20.8972,
+      "popularity": 20.5279,
       "retrieved_at": "2026-07-29",
       "source": "TMDb",
       "source_url": "https://www.themoviedb.org/movie/911916",
