@@ -3,7 +3,8 @@ import type { PreviewData } from "./awards-preview/preview";
 export const fixtureArtwork = "/screening-room-preview-fixture.svg";
 
 export function hostedPreviewFixtureEnabled(env = process.env) {
-  return env.VERCEL_ENV === "preview" && env.VERCEL_GIT_COMMIT_REF === "release/awards-v3-preview";
+  return env.VERCEL_ENV === "preview" && env.VERCEL_GIT_COMMIT_REF === "release/awards-v3-preview"
+    && env.SCREENING_ROOM_V3_PUBLIC !== "1";
 }
 
 export function buildHostedPreviewFixture(): PreviewData {

@@ -6,6 +6,7 @@ import { buildHostedPreviewFixture, hostedPreviewFixtureEnabled } from "../src/a
 test("synthetic data is confined to the named Vercel preview branch", () => {
   const env = { VERCEL_ENV: "preview", VERCEL_GIT_COMMIT_REF: "release/awards-v3-preview" };
   assert(hostedPreviewFixtureEnabled(env));
+  assert(!hostedPreviewFixtureEnabled({ ...env, SCREENING_ROOM_V3_PUBLIC: "1" }));
   assert(!hostedPreviewFixtureEnabled({ ...env, VERCEL_ENV: "production" }));
   assert(!hostedPreviewFixtureEnabled({ ...env, VERCEL_GIT_COMMIT_REF: "main" }));
   assert(!hostedPreviewFixtureEnabled({}));
@@ -142,7 +143,8 @@ test("developments surface verified events, eligibility and large contender move
   assert.equal(developments[0].date, "2026-12-07");
   assert.equal(developments[3].before, 45);
   assert.equal(developments[3].after, 11);
-  assert.equal(developments[3].detail, "Climbs to 11th, just outside the predicted lineup");
+  assert.equal(developments[3].detail, "Closes in on the top ten");
+  assert.equal(developments[3].supporting, "Previously 45th, now 11th");
 });
 
 test("editorial ranking favors the lineup boundary and labels changes to the candidate pool separately", () => {
@@ -161,9 +163,11 @@ test("editorial ranking favors the lineup boundary and labels changes to the can
   ] };
   const result = buildEditorialChanges(data, []);
   assert.equal(result.populationChanged, true);
-  assert.equal(result.items.find(item => item.id === "film17").detail, "Joins the ranked candidate pool at 17th");
+  assert.equal(result.items.find(item => item.id === "film17").detail, "Joins the ranked candidate pool");
+  assert.equal(result.items.find(item => item.id === "film17").supporting, "Now 17th");
   assert.equal(result.items.find(item => item.id === "film17").before, undefined);
-  assert.equal(result.items.find(item => item.id === "film10").detail, "Moves from 11th to 10th, entering the predicted lineup");
-  assert.equal(result.items.find(item => item.id === "film11").detail, "Climbs to 11th, just outside the predicted lineup");
+  assert.equal(result.items.find(item => item.id === "film10").detail, "Enters the predicted top ten");
+  assert.equal(result.items.find(item => item.id === "film10").supporting, "Previously 11th, now 10th");
+  assert.equal(result.items.find(item => item.id === "film11").detail, "Closes in on the top ten");
   assert(!result.items.some(item => item.id === "film21"));
 });

@@ -129,7 +129,7 @@ const awardCopy: Record<string, [string, string]> = {
 };
 
 type Development = {
-  id: string; filmId?: string; title: string; detail: string; date?: string;
+  id: string; filmId?: string; title: string; detail: string; supporting?: string; date?: string;
   before?: number | null; after?: number | null; href?: string; artwork?: Artwork | null;
 };
 
@@ -140,13 +140,19 @@ const ordinal = (rank: number) => `${rank}${ordinalSuffix[ordinalRules.select(ra
 type RankChange = NonNullable<ReturnType<typeof buildRankingChanges>>["items"][number];
 
 function rankContext({ before, after, kind }: RankChange) {
-  if (after === null) return `Left the ranked candidate pool after placing ${ordinal(before!)}`;
-  if (before === null) return `Enters the predicted lineup at ${ordinal(after)}`;
-  const move = `Moves from ${ordinal(before)} to ${ordinal(after)}`;
-  if (kind === "entered") return `${move}, entering the predicted lineup`;
-  if (kind === "departed") return `${move}, leaving the predicted lineup`;
-  if (after === pictureNominationSlots + 1 && before > after) return `Climbs to ${ordinal(after)}, just outside the predicted lineup`;
-  return move;
+  if (after === null) {
+    return { detail: "Leaves the ranked candidate pool", supporting: before === null ? undefined : `Previously ${ordinal(before)}` };
+  }
+  if (before === null) {
+    return { detail: "Enters the predicted top ten", supporting: `Now ${ordinal(after)}` };
+  }
+  const supporting = `Previously ${ordinal(before)}, now ${ordinal(after)}`;
+  if (kind === "entered") return { detail: "Enters the predicted top ten", supporting };
+  if (kind === "departed") return { detail: "Falls out of the top ten", supporting };
+  if (after === pictureNominationSlots + 1 && before > after) {
+    return { detail: "Closes in on the top ten", supporting };
+  }
+  return { detail: after < before ? "Climbs in the rankings" : "Slips in the rankings", supporting };
 }
 
 export function buildEditorialChanges(data: PreviewData, stories: EditorialStory[]) {
@@ -197,7 +203,7 @@ export function buildEditorialChanges(data: PreviewData, stories: EditorialStory
   const newCandidates: Development[] = comparison.sameExportBaseline && populationChanged
     ? data.films.slice(0, pictureNominationSlots * 2).filter(film => film.newlyRanked && !coveredFilms.has(film.id))
       .map(film => ({ id: film.id, filmId: film.id, title: displayFilmTitle(film),
-        detail: `Joins the ranked candidate pool at ${ordinal(film.rank)}` })) : [];
+        detail: "Joins the ranked candidate pool", supporting: `Now ${ordinal(film.rank)}` })) : [];
   const ranks = comparison.items.filter(move => !coveredFilms.has(move.id) && (move.kind !== "moved" || (
     move.before !== null && move.after !== null && Math.abs(move.before - move.after) >= 5)))
     .sort((a, b) => {
@@ -208,7 +214,7 @@ export function buildEditorialChanges(data: PreviewData, stories: EditorialStory
     })
     .map(move => ({
       id: move.id, filmId: move.id, title: displayFilmTitle(move), before: move.before, after: move.after,
-      detail: rankContext(move),
+      ...rankContext(move),
     }));
   const items: Development[] = [...awards, ...eligibility, ...festivals, ...newCandidates, ...ranks]
     .filter((entry, index, all) => all.findIndex(other => other.id === entry.id) === index).slice(0, 5);

@@ -99,22 +99,26 @@ function Row({ film, change }: { film?: Film; change?: RankingChange }) {
   const path = usePathname();
   if (!film && !change) return null;
   const still = film ? filmBackdrop(film, "w780") : change?.artwork;
-  const rank = change ? change.after ?? null : film!.rank;
-  const previousRank = change ? change.before ?? null : film!.previousRank;
   const title = film?.title ?? change!.title;
   const className = change ? `${s.row} ${e.nomineeRow}` : s.row;
   const style = still ? {"--still": `url("${still.url}")`, "--still-position": still.position} as CSSProperties : undefined;
   const body = <>
-    {!change && <span className={s.rank}>{String(rank).padStart(2, "0")}</span>}
+    {!change && <span className={s.rank}>{String(film!.rank).padStart(2, "0")}</span>}
     {film ? <Poster film={film} editorial={!!change} />
       : <span className={`${s.poster} ${e.eventThumb}`} aria-hidden="true">{!still && "◫"}</span>}
     <span className={s.rowTitle}><strong>{title}</strong>
-      {change && <span className={e.changeLabel}>
-        {change.detail}{change.date && <> · <time dateTime={change.date}>{date(change.date)}</time></>}
-      </span>}
+      {change && <>
+        <span className={e.changeLabel}>{change.detail}</span>
+        {(change.supporting || change.date) && <span className={e.changeSupporting}>
+          {change.supporting}{change.supporting && change.date && " · "}
+          {change.date && <time dateTime={change.date}>{date(change.date)}</time>}
+        </span>}
+      </>}
       {film?.review && <span className={s.review}>Eligibility under review</span>}</span>
-    <span className={e.movement}>{rank !== null && <Movement rank={rank} previousRank={previousRank} newlyRanked={!change && film?.newlyRanked} />}</span>
-    {!change && <span className={s.chevron} aria-hidden="true">›</span>}
+    {!change && film && <>
+      <span className={e.movement}><Movement rank={film.rank} previousRank={film.previousRank} newlyRanked={film.newlyRanked} /></span>
+      <span className={s.chevron} aria-hidden="true">›</span>
+    </>}
   </>;
   return film ? <Link className={className} href={filmUrl(path, film.id)} prefetch={false} style={style}>{body}</Link>
     : change?.href ? <a className={className} href={change.href} style={style}>{body}</a> : <div className={className}>{body}</div>;
