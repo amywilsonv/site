@@ -284,7 +284,8 @@
   },
   "media": {
     "backdrop": "https://image.tmdb.org/t/p/original/4Sh2c33WHf1KxX8UYuYLIroaVEv.jpg",
-    "poster": "https://image.tmdb.org/t/p/original/t8uoHBODkFlSQJRL6qc4IclUBlH.jpg"
+    "poster": "https://image.tmdb.org/t/p/original/t8uoHBODkFlSQJRL6qc4IclUBlH.jpg",
+    "trailer": "https://www.youtube.com/watch?v=lbnbHkpQRPw"
   },
   "metadata": {
     "algorithm_version": "phase5b",
@@ -295,7 +296,9 @@
     "source_data_date": "2026-07-20"
   },
   "performance": {
-    "box_office": {},
+    "box_office": {
+      "budget": 150000000
+    },
     "ratings": {
       "tmdb": {
         "popularity": 7.6526,
@@ -305,12 +308,12 @@
         "status": "not_yet_rated"
       }
     },
-    "tmdb_popularity": 13.9642,
+    "tmdb_popularity": 49.4338,
     "watch_providers": {}
   },
   "ratings": {
     "tmdb": {
-      "popularity": 13.9642,
+      "popularity": 49.4338,
       "retrieved_at": "2026-07-29",
       "source": "TMDb",
       "source_url": "https://www.themoviedb.org/movie/1401586",
