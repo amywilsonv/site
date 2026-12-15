@@ -209,7 +209,7 @@
     "premiere_type": ""
   },
   "film_identity": {
-    "backdrop": "",
+    "backdrop": "https://image.tmdb.org/t/p/original/3yDbB4k4d9wp4py0R4H0h5pIly4.jpg",
     "country": [
       "US"
     ],
@@ -222,7 +222,7 @@
     "imdb_id": "tt33075482",
     "language": "en",
     "original_title": "The Great Beyond",
-    "poster": "",
+    "poster": "https://image.tmdb.org/t/p/original/7RCBiUkjiNC0qroMFXsL1OSNFx6.jpg",
     "profile_payload_url": "data/films/1288211.json",
     "profile_url": "film.html?id=1288211",
     "release_date": "2027-10-01",
@@ -272,7 +272,10 @@
     "summary": "Current provider signals do not show a supported material change.",
     "supporting_drivers": []
   },
-  "media": {},
+  "media": {
+    "backdrop": "https://image.tmdb.org/t/p/original/3yDbB4k4d9wp4py0R4H0h5pIly4.jpg",
+    "poster": "https://image.tmdb.org/t/p/original/7RCBiUkjiNC0qroMFXsL1OSNFx6.jpg"
+  },
   "metadata": {
     "algorithm_version": "phase5b",
     "awards_intelligence_integrated_at": "2026-08-16T00:00:00Z",
@@ -292,12 +295,12 @@
         "status": "not_yet_rated"
       }
     },
-    "tmdb_popularity": 2.2363,
+    "tmdb_popularity": 2.2221,
     "watch_providers": {}
   },
   "ratings": {
     "tmdb": {
-      "popularity": 2.2363,
+      "popularity": 2.2221,
       "retrieved_at": "2026-07-29",
       "source": "TMDb",
       "source_url": "https://www.themoviedb.org/movie/1288211",
