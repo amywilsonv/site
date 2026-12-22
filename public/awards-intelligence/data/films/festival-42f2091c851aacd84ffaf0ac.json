@@ -124,11 +124,15 @@
     "source_data_date": "2026-08-15"
   },
   "performance": {
-    "tmdb_popularity": 10.567
+    "box_office": {
+      "budget": 12000000,
+      "revenue": 625101
+    },
+    "tmdb_popularity": 11.744
   },
   "ratings": {
     "tmdb": {
-      "popularity": 10.567,
+      "popularity": 11.744,
       "rating": 6.1,
       "vote_count": 12
     }
