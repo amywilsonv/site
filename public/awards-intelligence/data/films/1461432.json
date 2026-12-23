@@ -262,7 +262,8 @@
   },
   "media": {
     "backdrop": "https://image.tmdb.org/t/p/original/3aUjIxyIP80A1h0VR6GogU3zsJn.jpg",
-    "poster": "https://image.tmdb.org/t/p/original/4v3uRZDrkhZRV3jjVF2496xUOAJ.jpg"
+    "poster": "https://image.tmdb.org/t/p/original/4v3uRZDrkhZRV3jjVF2496xUOAJ.jpg",
+    "trailer": "https://www.youtube.com/watch?v=hHpP0-f8UpM"
   },
   "metadata": {
     "algorithm_version": "phase5b",
@@ -283,12 +284,12 @@
         "status": "not_yet_rated"
       }
     },
-    "tmdb_popularity": 1.9773,
+    "tmdb_popularity": 1.7566,
     "watch_providers": {}
   },
   "ratings": {
     "tmdb": {
-      "popularity": 1.9773,
+      "popularity": 1.7566,
       "rating": 6.5,
       "retrieved_at": "2026-07-29",
       "source": "TMDb",
