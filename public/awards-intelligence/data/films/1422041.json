@@ -26,7 +26,7 @@
         "status": "verified"
       },
       {
-        "evidence": "Principal cast listed: Guitarricadelafuente, Miguel Bernardeau, Carlos Gonz\u00e1lez, Milo Quifes",
+        "evidence": "Principal cast listed: Guitarricadelafuente, Miguel Bernardeau, Carlos González, Milo Quifes",
         "source": "cast_interest",
         "status": "verified"
       },
@@ -210,26 +210,9 @@
   },
   "festival": {
     "awards_received": [],
-    "display_status": "Official Selection",
-    "festival_history": [
-      {
-        "festival_name": "Cannes",
-        "festival_year": 2026,
-        "last_updated": "2026-08-16T00:00:00Z",
-        "section": "In Competition",
-        "signal": "Official festival lineup source.",
-        "source_url": "https://www.festival-cannes.com/en/press/press-releases/the-films-of-the-official-selection-2026/"
-      },
-      {
-        "festival_name": "TIFF",
-        "festival_year": 2026,
-        "last_updated": "2026-08-16T00:00:00Z",
-        "section": "Special Presentations",
-        "signal": "Festival selection recovered from authoritative secondary reproduction after official detail page access was blocked.",
-        "source_url": "https://en.wikipedia.org/wiki/2026_Toronto_International_Film_Festival"
-      }
-    ],
-    "festival_status": "Official Selection",
+    "display_status": "",
+    "festival_history": [],
+    "festival_status": "",
     "premiere_type": ""
   },
   "film_identity": {
@@ -252,7 +235,6 @@
     "release_date": "2026-11-06",
     "release_display": "In theaters Nov. 6",
     "runtime": 155,
-    "synopsis": "Set across three timelines \u2014 Republican Spain in 1932, the Civil War in 1937, and contemporary Spain in 2017 \u2014 the film follows a constellation of interconnected lives centered on three young men, whose emotional and political echoes gradually reveal themselves.",
     "title": "La Bola Negra",
     "tmdb_id": "1422041"
   },
@@ -320,8 +302,8 @@
     "generated_at": "slice57_current_discovery_enrichment",
     "profile_version": "phase6a_registry_canonical_id_bridge_slice57_enriched",
     "registry": {
-      "discovery_sources": "TIFF",
-      "source_paths": "https://en.wikipedia.org/wiki/2026_Toronto_International_Film_Festival"
+      "discovery_sources": "",
+      "source_paths": ""
     },
     "source_data_date": "2026-07-20"
   },
@@ -442,7 +424,7 @@
         "role": "actor"
       },
       {
-        "name": "Carlos Gonz\u00e1lez",
+        "name": "Carlos González",
         "role": "actor"
       },
       {
@@ -450,7 +432,7 @@
         "role": "actor"
       },
       {
-        "name": "Lola Due\u00f1as",
+        "name": "Lola Dueñas",
         "role": "actor"
       },
       {
@@ -636,11 +618,11 @@
     "principal_cast": [
       "Guitarricadelafuente",
       "Miguel Bernardeau",
-      "Carlos Gonz\u00e1lez",
+      "Carlos González",
       "Milo Quifes",
-      "Lola Due\u00f1as",
+      "Lola Dueñas",
       "Julio Torres",
-      "Pen\u00e9lope Cruz",
+      "Penélope Cruz",
       "Glenn Close"
     ],
     "producers": [],

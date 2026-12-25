@@ -1,9 +1,12 @@
 {
   "brand": "Screening Room",
+  "wordmark": {
+    "label": "The Screening Room",
+    "lines": ["THE", "SCREENING", "ROOM"]
+  },
   "items": [
-    {"key": "discover", "label": "Discover", "href": "/screening-room/#discover"},
-    {"key": "festivals", "label": "Festivals", "href": "/screening-room/#festival-radar"},
-    {"key": "awards", "label": "Awards Intelligence", "href": "/screening-room/awards", "fallback": "/screening-room/#awards-intelligence"}
+    {"key": "awards", "label": "Awards Intelligence", "href": "/screening-room/awards", "fallback": "/screening-room/#awards-intelligence"},
+    {"key": "discover", "label": "Discover", "href": "/screening-room/"}
   ],
   "portfolio": {"label": "Amy Wilson", "href": "/"}
 }

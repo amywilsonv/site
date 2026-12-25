@@ -1,7 +1,8 @@
 import type { PreviewData } from "./preview";
 
 type Film = PreviewData["films"][number];
-export const pictureNominationSlots = 10;
+import { pictureNominationSlots } from "./forecast-display.mjs";
+export { pictureNominationSlots };
 // Display spellings from the films' official materials, keyed by verified identity.
 const displayTitles: Record<string, string> = {
   "tmdb:1422041": "La bola negra", // Spain's ICAA film catalogue
@@ -155,7 +156,7 @@ function rankContext({ before, after, kind }: RankChange) {
   return { detail: after < before ? "Climbs in the rankings" : "Slips in the rankings", supporting };
 }
 
-export function buildEditorialChanges(data: PreviewData, stories: EditorialStory[]) {
+function developmentsFor(data: PreviewData, stories: EditorialStory[], historical = false) {
   const comparison = buildRankingChanges(data, pictureNominationSlots);
   if (!comparison) return null;
   const { date, modelChanged, populationChanged } = comparison;
@@ -196,15 +197,15 @@ export function buildEditorialChanges(data: PreviewData, stories: EditorialStory
     festivals.push({ id: film.id, filmId: film.id, title: displayFilmTitle(film), date: event.date!,
       detail: `${event.body} · ${event.category} ${descriptor[event.kind].toLowerCase()}` });
   }
-  const eligibility = data.films.slice(0, 30).filter(film => film.admissionChanged).map(film => ({
+  const eligibility = historical ? [] : data.films.slice(0, 30).filter(film => film.admissionChanged).map(film => ({
     id: film.id, filmId: film.id, title: displayFilmTitle(film),
     detail: film.review ? "Qualifying-release review started" : "Qualifying-release review flag cleared",
   }));
-  const newCandidates: Development[] = comparison.sameExportBaseline && populationChanged
+  const newCandidates: Development[] = !historical && comparison.sameExportBaseline && populationChanged
     ? data.films.slice(0, pictureNominationSlots * 2).filter(film => film.newlyRanked && !coveredFilms.has(film.id))
       .map(film => ({ id: film.id, filmId: film.id, title: displayFilmTitle(film),
         detail: "Joins the ranked candidate pool", supporting: `Now ${ordinal(film.rank)}` })) : [];
-  const ranks = comparison.items.filter(move => !coveredFilms.has(move.id) && (move.kind !== "moved" || (
+  const ranks = comparison.items.filter(move => (!historical || move.after !== null) && !coveredFilms.has(move.id) && (move.kind !== "moved" || (
     move.before !== null && move.after !== null && Math.abs(move.before - move.after) >= 5)))
     .sort((a, b) => {
       const relevance = (move: RankChange) => move.after === null ? 3 :
@@ -218,7 +219,33 @@ export function buildEditorialChanges(data: PreviewData, stories: EditorialStory
     }));
   const items: Development[] = [...awards, ...eligibility, ...festivals, ...newCandidates, ...ranks]
     .filter((entry, index, all) => all.findIndex(other => other.id === entry.id) === index).slice(0, 5);
-  return { date, modelChanged, populationChanged, items };
+  return { date, through: data.generated, modelChanged, populationChanged, items };
+}
+
+export function buildEditorialChanges(data: PreviewData, stories: EditorialStory[]) {
+  const current = developmentsFor(data, stories);
+  const active = data.history.find(row => row.id === data.recordId);
+  const previous = data.history.find(row => row.date === current?.date);
+  const identityOnly = active?.changes?.includes("CANONICAL_IDENTITY_CORRECTION") && Boolean(previous && active?.cutoff === previous.cutoff);
+  if (current?.items.length && !identityOnly) return current;
+
+  const films = new Map(data.films.map(film => [film.id, film]));
+  const prior = data.history.filter(row => Date.parse(row.date) < Date.parse(data.generated))
+    .sort((a,b) => Date.parse(b.date) - Date.parse(a.date));
+  for (const [index, snapshot] of prior.entries()) {
+    const baseline = prior[index + 1];
+    if (!baseline || snapshot.model !== baseline.model || !Number.isFinite(Date.parse(snapshot.cutoff)) ||
+        Date.parse(snapshot.cutoff) <= Date.parse(baseline.cutoff)) continue;
+    const rows = snapshot.top.flatMap(row => {
+      const film = films.get(row.id);
+      return film ? [{ ...film, ...row, previousRank: null }] : [];
+    });
+    if (rows.length !== snapshot.top.length) continue;
+    const historical = developmentsFor({ ...data, films: rows, recordId: snapshot.id,
+      generated: snapshot.date, cutoff: snapshot.cutoff, previous: baseline.date }, [], true);
+    if (historical?.items.length) return historical;
+  }
+  return current ? { ...current, items: [] } : null;
 }
 
 export function buildAwardsDispatch(data: PreviewData) {

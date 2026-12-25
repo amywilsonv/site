@@ -5,7 +5,7 @@
     "awards_tier": "No Current Awards Case",
     "comparable_nominees": [],
     "confidence": 0,
-    "current_awards_profile": "Festival Watch",
+    "current_awards_profile": "",
     "explanation": "Film-discovery record only; not a nominee forecast.",
     "predicted_categories": [],
     "probabilities": {}
@@ -35,13 +35,13 @@
     "studio": [
       "BBC Film",
       "Element Pictures",
-      "F\u00eds \u00c9ireann/Screen Ireland",
+      "Fís Éireann/Screen Ireland",
       "Fremantle",
       "Big Red Films",
       "Port Pictures",
-      "Coimisi\u00fan na Me\u00e1n",
+      "Coimisiún na Meán",
       "mk2 Films",
-      "RT\u00c9",
+      "RTÉ",
       "Besides Pictures"
     ]
   },
@@ -52,28 +52,19 @@
     "relationship_counts": {}
   },
   "editorial": {
-    "discovery_reason": "Approved official festival lineup source",
-    "editorial_category": "Festival Watch",
-    "editorial_summary": "Source-backed approved-festival lineup discovery record.",
+    "discovery_reason": "",
+    "editorial_category": "",
+    "editorial_summary": "",
     "importance_tier": "Watchlist",
-    "primary_story": "Official festival lineup discovery",
+    "primary_story": "",
     "story_strength": "Developing",
-    "why_it_matters": "Source-backed approved-festival lineup discovery record."
+    "why_it_matters": ""
   },
   "festival": {
     "awards_received": [],
-    "display_status": "Official Selection",
-    "festival_history": [
-      {
-        "festival_name": "TIFF",
-        "festival_year": 2026,
-        "last_updated": "2026-08-16T00:00:00Z",
-        "section": "Centrepiece",
-        "signal": "Festival selection recovered from authoritative secondary reproduction after official detail page access was blocked.",
-        "source_url": "https://en.wikipedia.org/wiki/2026_Toronto_International_Film_Festival"
-      }
-    ],
-    "festival_status": "Official Selection",
+    "display_status": "",
+    "festival_history": [],
+    "festival_status": "",
     "premiere_type": ""
   },
   "film_identity": {
@@ -100,7 +91,6 @@
     "release_date": "2026-09-25",
     "release_display": "2026-09-25",
     "runtime": 84,
-    "synopsis": "When amateur historian Catherine Corless begins examining records from a former Mother and Baby Home in Tuam, Co. Galway, she stumbles upon evidence pointing towards a deeply troubling past. Refusing to let the questions go, she embarks on a painstaking investigation, putting her in conflict with the Church, State, and local town. As official resistance mounts, and unsettling discoveries emerge, her determination challenges powerful institutions, exposing a hidden chapter of Ireland's past that many would rather keep hidden.",
     "title": "The Lost Children of Tuam",
     "tmdb_id": "1522690"
   },
@@ -117,9 +107,9 @@
     "profile_version": "phase6a_registry_canonical_id_bridge_slice57_enriched",
     "registry": {
       "canonical_film_id": "festival-b31d670f5655b4cfe01ae750",
-      "discovery_sources": "TIFF",
+      "discovery_sources": "",
       "first_seen_date": "2026-08-16",
-      "source_paths": "https://en.wikipedia.org/wiki/2026_Toronto_International_Film_Festival",
+      "source_paths": "",
       "tmdb_enriched_at": "2026-08-16",
       "tmdb_enrichment_source": "slice_56_high_confidence_recoverability_audit"
     },
@@ -147,9 +137,7 @@
     "narrative_importance": 0,
     "next_signal": "Monitor distributor, release, and TMDb enrichment updates.",
     "release_relevance": 0,
-    "watch_triggers": [
-      "Official Festival Lineup"
-    ],
+    "watch_triggers": [],
     "whats_changed": "Added through canonical registry current-season export bridge."
   },
   "talent": {

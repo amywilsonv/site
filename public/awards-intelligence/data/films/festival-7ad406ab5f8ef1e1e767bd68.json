@@ -5,7 +5,7 @@
     "awards_tier": "No Current Awards Case",
     "comparable_nominees": [],
     "confidence": 0,
-    "current_awards_profile": "Festival Watch",
+    "current_awards_profile": "",
     "explanation": "Film-discovery record only; not a nominee forecast.",
     "predicted_categories": [],
     "probabilities": {}
@@ -43,28 +43,19 @@
     "relationship_counts": {}
   },
   "editorial": {
-    "discovery_reason": "Approved official festival lineup source",
-    "editorial_category": "Festival Watch",
-    "editorial_summary": "Source-backed official approved-festival lineup discovery record.",
+    "discovery_reason": "",
+    "editorial_category": "",
+    "editorial_summary": "",
     "importance_tier": "Watchlist",
-    "primary_story": "Official festival lineup discovery",
+    "primary_story": "",
     "story_strength": "Developing",
-    "why_it_matters": "Source-backed official approved-festival lineup discovery record."
+    "why_it_matters": ""
   },
   "festival": {
     "awards_received": [],
-    "display_status": "Official Selection",
-    "festival_history": [
-      {
-        "festival_name": "Sundance",
-        "festival_year": 2026,
-        "last_updated": "2026-08-16T00:00:00Z",
-        "section": "World Cinema Documentary Competition",
-        "signal": "Official festival lineup source.",
-        "source_url": "https://d2wsrejhnxatgp.cloudfront.net/assest/prod2/Program_Guide.pdf"
-      }
-    ],
-    "festival_status": "Official Selection",
+    "display_status": "",
+    "festival_history": [],
+    "festival_status": "",
     "premiere_type": ""
   },
   "film_identity": {
@@ -92,7 +83,6 @@
     "release_date": "2026-01-26",
     "release_display": "2026-01-26",
     "runtime": 105,
-    "synopsis": "In the remote highlands of Montenegro, a shepherd mother and daughter proudly defend their ancestral mountain from the threat of becoming a NATO military training ground, stirring memories of the violence that shattered their family.",
     "title": "To Hold a Mountain",
     "tmdb_id": "1596276"
   },
@@ -109,7 +99,7 @@
     "profile_version": "phase6a_registry_canonical_id_bridge_slice57_enriched",
     "registry": {
       "canonical_film_id": "festival-7ad406ab5f8ef1e1e767bd68",
-      "discovery_sources": "Sundance",
+      "discovery_sources": "",
       "first_seen_date": "2026-08-16",
       "source_paths": "https://d2wsrejhnxatgp.cloudfront.net/assest/prod2/Program_Guide.pdf",
       "tmdb_enriched_at": "2026-08-16",
@@ -139,20 +129,18 @@
     "narrative_importance": 0,
     "next_signal": "Monitor distributor, release, and TMDb enrichment updates.",
     "release_relevance": 0,
-    "watch_triggers": [
-      "Official Festival Lineup"
-    ],
+    "watch_triggers": [],
     "whats_changed": "Added through canonical registry current-season export bridge."
   },
   "talent": {
     "director": "Biljana Tutorov",
     "principal_cast": [
-      "Mileva Gara Jovanovi\u0107",
-      "Nada Stani\u0161i\u0107"
+      "Mileva Gara Jovanović",
+      "Nada Stanišić"
     ],
     "producers": [],
     "writers": [
-      "Petar Glomazi\u0107",
+      "Petar Glomazić",
       "Biljana Tutorov"
     ]
   },

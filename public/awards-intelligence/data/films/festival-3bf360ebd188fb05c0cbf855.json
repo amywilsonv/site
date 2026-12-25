@@ -5,7 +5,7 @@
     "awards_tier": "No Current Awards Case",
     "comparable_nominees": [],
     "confidence": 0,
-    "current_awards_profile": "Festival Watch",
+    "current_awards_profile": "",
     "explanation": "Film-discovery record only; not a nominee forecast.",
     "predicted_categories": [],
     "probabilities": {}
@@ -43,28 +43,19 @@
     "relationship_counts": {}
   },
   "editorial": {
-    "discovery_reason": "Approved official festival lineup source",
-    "editorial_category": "Festival Watch",
-    "editorial_summary": "Source-backed approved-festival lineup discovery record.",
+    "discovery_reason": "",
+    "editorial_category": "",
+    "editorial_summary": "",
     "importance_tier": "Watchlist",
-    "primary_story": "Official festival lineup discovery",
+    "primary_story": "",
     "story_strength": "Developing",
-    "why_it_matters": "Source-backed approved-festival lineup discovery record."
+    "why_it_matters": ""
   },
   "festival": {
     "awards_received": [],
-    "display_status": "Official Selection",
-    "festival_history": [
-      {
-        "festival_name": "TIFF",
-        "festival_year": 2026,
-        "last_updated": "2026-08-16T00:00:00Z",
-        "section": "Platform",
-        "signal": "Festival selection recovered from authoritative secondary reproduction after official detail page access was blocked.",
-        "source_url": "https://en.wikipedia.org/wiki/2026_Toronto_International_Film_Festival"
-      }
-    ],
-    "festival_status": "Official Selection",
+    "display_status": "",
+    "festival_history": [],
+    "festival_status": "",
     "premiere_type": ""
   },
   "film_identity": {
@@ -88,7 +79,6 @@
     "release_date": "2026-10-16",
     "release_display": "2026-10-16",
     "runtime": 150,
-    "synopsis": "Kotoko, a 12-year-old girl who lost her family and her everyday life to the war, chooses to hide her gender and live as a boy in order to survive. Amid the spread of comfort stations catering to the occupying forces and street prostitution, this was a decision made to escape a reality where simply being a girl was dangerous. Kotoko\u2019s life, which had been peaceful under the care of her musician father, was completely transformed by the war and Japan\u2019s defeat, forcing her to make the harsh choice of \u201cgiving up her true self.\u201d Meanwhile, Sone, a teacher at the school where Kotoko had once been evacuated, had been complicit in militaristic education during the war. However, with Japan\u2019s defeat, he lost both his convictions and his position, and was forced to live while confronting the responsibilities of his past.",
     "title": "Children Untold",
     "tmdb_id": "1692852"
   },
@@ -105,9 +95,9 @@
     "profile_version": "phase6a_registry_canonical_id_bridge_slice57_enriched",
     "registry": {
       "canonical_film_id": "festival-3bf360ebd188fb05c0cbf855",
-      "discovery_sources": "TIFF",
+      "discovery_sources": "",
       "first_seen_date": "2026-08-16",
-      "source_paths": "https://en.wikipedia.org/wiki/2026_Toronto_International_Film_Festival",
+      "source_paths": "",
       "tmdb_enriched_at": "2026-08-16",
       "tmdb_enrichment_source": "slice_56_high_confidence_recoverability_audit"
     },
@@ -133,9 +123,7 @@
     "narrative_importance": 0,
     "next_signal": "Monitor distributor, release, and TMDb enrichment updates.",
     "release_relevance": 0,
-    "watch_triggers": [
-      "Official Festival Lineup"
-    ],
+    "watch_triggers": [],
     "whats_changed": "Added through canonical registry current-season export bridge."
   },
   "talent": {

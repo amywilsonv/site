@@ -1,0 +1,419 @@
+{
+  "version": 1,
+  "policy": {
+    "territory": "US",
+    "recentDays": 90,
+    "recognitionDays": 365,
+    "criticsReleaseDays": 365,
+    "criticsEvidenceDays": 730,
+    "radarDays": 180,
+    "editorialDays": 28,
+    "accessDays": 7,
+    "upcomingDays": 60,
+    "exceptionalAchievements": [
+      "cannes-feature-palme-dor",
+      "venice-golden-lion-best-film",
+      "berlin-golden-bear-best-film"
+    ],
+    "independentCriticalPanels": [
+      [
+        "nyfcc-2026",
+        "lafca-2026"
+      ]
+    ]
+  },
+  "works": [
+    {
+      "id": "tmdb:1765072",
+      "tmdb": "1765072",
+      "title": "You Can See Everything",
+      "year": 2026,
+      "directors": [
+        "Nathan Fielder",
+        "Lance Oppenheim"
+      ],
+      "genres": [
+        "Documentary"
+      ],
+      "runtime": 175,
+      "poster": "/1CfIdJEAm3m1bgZ0jgjmZRxiCi5.jpg",
+      "backdrop": "/fnIcdPVaO4JAzfLhv8OVEqFK6a7.jpg",
+      "identitySource": "https://a24films.com/films/you-can-see-everything"
+    },
+    {
+      "id": "tmdb:1184941",
+      "tmdb": "1184941",
+      "title": "Blue Heron",
+      "year": 2025,
+      "directors": [
+        "Sophy Romvari"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "runtime": 91,
+      "poster": "/4hfMbVbYc2gsMnSE1K8Oc9LQH4j.jpg",
+      "backdrop": "/t62n8FPCo4kJZYnsxkcLojgThJF.jpg",
+      "identitySource": "https://www.criterion.com/films/35754-blue-heron"
+    },
+    {
+      "id": "tmdb:848700",
+      "tmdb": "848700",
+      "title": "Minotaur",
+      "year": 2026,
+      "directors": [
+        "Andrey Zvyagintsev"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "runtime": 142,
+      "poster": "/bM37B5CuMWrPyGPpNsKzTGict4Q.jpg",
+      "backdrop": "/m992n3hkPkncKK2n2UDi5FJabRv.jpg",
+      "legacyIds": [
+        "festival-005665823db814e07c37e745"
+      ],
+      "identitySource": "https://mubi.com/en/us/films/minotaur-2026"
+    }
+  ],
+  "sources": {
+    "venice": {
+      "organization": "Venice Film Festival",
+      "url": "https://www.labiennale.org/en/news/official-awards-83rd-venice-international-film-festival",
+      "checked": "2026-12-10",
+      "rights": "facts-and-link"
+    },
+    "gotham": {
+      "organization": "The Gotham",
+      "url": "https://thegotham.org/press/winners-36th-edition-of-the-gothams/",
+      "checked": "2026-12-10",
+      "rights": "facts-and-link"
+    },
+    "nyfcc": {
+      "organization": "New York Film Critics Circle",
+      "url": "https://www.nyfcc.com/awards/",
+      "checked": "2026-12-10",
+      "rights": "facts-and-link"
+    },
+    "lafca": {
+      "organization": "Los Angeles Film Critics Association",
+      "url": "https://www.lafca.net/Years/2026.php",
+      "checked": "2026-12-10",
+      "rights": "facts-and-link"
+    },
+    "stockholm": {
+      "organization": "Stockholm International Film Festival",
+      "url": "https://www.mynewsdesk.com/se/stockholms_filmfestival/pressreleases/the-winners-of-the-stockholm-international-film-festival-2026-3479179",
+      "checked": "2026-12-10",
+      "rights": "facts-and-link"
+    },
+    "cannes": {
+      "organization": "Cannes Film Festival",
+      "url": "https://www.festival-cannes.com/en/press/press-releases/the-79th-festival-de-cannes-winners-list/",
+      "checked": "2026-12-10",
+      "rights": "facts-and-link"
+    },
+    "nbr": {
+      "organization": "National Board of Review",
+      "url": "https://nationalboardofreview.org/2026/12/national-board-of-review-names-2026-honorees/",
+      "checked": "2026-12-10",
+      "rights": "facts-and-link"
+    },
+    "globes": {
+      "organization": "Golden Globes",
+      "url": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globe-awards/",
+      "checked": "2026-12-10",
+      "rights": "facts-and-link"
+    },
+    "afi": {
+      "organization": "American Film Institute",
+      "url": "https://www.afi.com/press/afi-awards-2026-honorees-announced/",
+      "checked": "2026-12-10",
+      "rights": "facts-and-link"
+    },
+    "netflix": {
+      "organization": "Netflix",
+      "url": "https://about.netflix.com/en/news/possible-love-premieres-november-6",
+      "checked": "2026-12-10",
+      "rights": "facts-and-link"
+    },
+    "a24": {
+      "organization": "A24",
+      "url": "https://production.a24films.com/films/you-can-see-everything",
+      "checked": "2026-12-10",
+      "rights": "facts-and-link"
+    },
+    "invite-theatrical": {
+      "organization": "A24",
+      "url": "https://production.a24films.com/films/the-invite",
+      "checked": "2026-12-10",
+      "rights": "facts-and-link"
+    },
+    "wbd": {
+      "organization": "HBO Max",
+      "url": "https://press.wbd.com/us/media-release/hbo-max/whats-new-hbo-max-october-1",
+      "checked": "2026-12-10",
+      "rights": "facts-and-link"
+    },
+    "criterion": {
+      "organization": "Criterion Collection",
+      "url": "https://www.criterion.com/criterion-premieres",
+      "checked": "2026-12-10",
+      "rights": "facts-and-link"
+    },
+    "minotaur-release": {
+      "organization": "The American French Film Festival",
+      "url": "https://theamericanfrenchfilmfestival.org/minotaur/",
+      "checked": "2026-12-10",
+      "rights": "facts-and-link"
+    }
+  },
+  "films": [
+    {
+      "id": "tmdb:1483525",
+      "releases": [
+        {
+          "kind": "theatrical",
+          "territory": "US",
+          "date": "2026-10-23",
+          "status": "opened",
+          "source": "netflix"
+        },
+        {
+          "kind": "subscription",
+          "territory": "US",
+          "date": "2026-11-06",
+          "status": "opened",
+          "source": "netflix"
+        }
+      ],
+      "observations": [
+        {
+          "id": "venice-2026-grand-jury",
+          "kind": "festival-jury",
+          "panel": "venice-2026-main",
+          "scope": "film",
+          "outcome": "winner",
+          "category": "Silver Lion – Grand Jury Prize",
+          "date": "2026-09-12",
+          "source": "venice",
+          "reason": "Won the Grand Jury Prize at Venice."
+        },
+        {
+          "id": "gotham-2026-international",
+          "kind": "film-award",
+          "panel": "gotham-2026-international",
+          "scope": "film",
+          "outcome": "winner",
+          "category": "Best International Feature (tie)",
+          "date": "2026-11-30",
+          "source": "gotham",
+          "reason": "Shared Best International Feature at the Gothams."
+        },
+        {
+          "id": "lafca-2026-picture",
+          "kind": "critics-association",
+          "panel": "lafca-2026",
+          "scope": "film",
+          "outcome": "winner",
+          "category": "Best Picture",
+          "date": "2026-12-06",
+          "source": "lafca"
+        }
+      ]
+    },
+    {
+      "id": "tmdb:1765072",
+      "releases": [
+        {
+          "kind": "theatrical",
+          "territory": "US",
+          "date": "2026-10-16",
+          "status": "opened",
+          "source": "a24"
+        }
+      ],
+      "observations": [
+        {
+          "id": "nyfcc-2026-film",
+          "kind": "critics-association",
+          "panel": "nyfcc-2026",
+          "scope": "film",
+          "outcome": "winner",
+          "category": "Best Film",
+          "date": "2026-12-01",
+          "source": "nyfcc",
+          "reason": "Named Best Film by the New York Film Critics Circle."
+        },
+        {
+          "id": "stockholm-2026-documentary",
+          "kind": "festival-jury",
+          "panel": "stockholm-2026-documentary",
+          "scope": "film",
+          "outcome": "winner",
+          "category": "Bronze Horse for Best Documentary",
+          "date": "2026-11-19",
+          "source": "stockholm",
+          "reason": "Won Stockholm’s Bronze Horse for Best Documentary."
+        },
+        {
+          "id": "lafca-2026-nonfiction",
+          "kind": "critics-association",
+          "panel": "lafca-2026",
+          "scope": "film",
+          "outcome": "winner",
+          "category": "Best Documentary/Non-Fiction Film",
+          "date": "2026-12-06",
+          "source": "lafca"
+        },
+        {
+          "id": "afi-2026-special",
+          "kind": "honor",
+          "panel": "afi-2026",
+          "scope": "film",
+          "outcome": "honoree",
+          "category": "AFI Special Award",
+          "date": "2026-12-03",
+          "source": "afi"
+        }
+      ]
+    },
+    {
+      "id": "tmdb:848700",
+      "releases": [
+        {
+          "kind": "theatrical",
+          "territory": "US",
+          "date": "2026-11-20",
+          "status": "opened",
+          "source": "minotaur-release"
+        }
+      ],
+      "observations": [
+        {
+          "id": "cannes-2026-grand-prix",
+          "kind": "festival-jury",
+          "panel": "cannes-2026-main",
+          "scope": "film",
+          "outcome": "winner",
+          "category": "Grand Prix",
+          "date": "2026-05-23",
+          "source": "cannes",
+          "reason": "Won the Grand Prix at Cannes."
+        },
+        {
+          "id": "nbr-2026-international",
+          "kind": "film-award",
+          "panel": "nbr-2026",
+          "scope": "film",
+          "outcome": "winner",
+          "category": "Best International Film",
+          "date": "2026-12-02",
+          "source": "nbr",
+          "reason": "The National Board of Review named it Best International Film."
+        }
+      ]
+    },
+    {
+      "id": "tmdb:950028",
+      "releases": [
+        {
+          "kind": "theatrical",
+          "territory": "US",
+          "date": "2026-06-26",
+          "status": "opened",
+          "source": "invite-theatrical"
+        },
+        {
+          "kind": "subscription",
+          "territory": "US",
+          "date": "2026-10-23",
+          "status": "opened",
+          "source": "wbd"
+        }
+      ],
+      "observations": [
+        {
+          "id": "gotham-2026-feature",
+          "kind": "film-award",
+          "panel": "gotham-2026-feature",
+          "scope": "film",
+          "outcome": "winner",
+          "category": "Best Feature",
+          "date": "2026-11-30",
+          "source": "gotham"
+        },
+        {
+          "id": "globes-2027-comedy",
+          "kind": "film-award",
+          "panel": "globes-2027",
+          "scope": "film",
+          "outcome": "nominee",
+          "category": "Best Motion Picture – Musical or Comedy",
+          "date": "2026-12-07",
+          "source": "globes"
+        },
+        {
+          "id": "afi-2026-top-ten",
+          "kind": "honor",
+          "panel": "afi-2026",
+          "scope": "film",
+          "outcome": "honoree",
+          "category": "Motion Pictures of the Year",
+          "date": "2026-12-03",
+          "source": "afi"
+        }
+      ]
+    },
+    {
+      "id": "work:7e07c031-6c3d-4a2c-ba52-c6257fbbb27e",
+      "releases": [],
+      "observations": [
+        {
+          "id": "gotham-2026-adapted",
+          "kind": "film-award",
+          "panel": "gotham-2026-adapted",
+          "scope": "person",
+          "outcome": "winner",
+          "category": "Best Adapted Screenplay",
+          "recipient": "Chuko Esiri",
+          "date": "2026-11-30",
+          "source": "gotham"
+        }
+      ]
+    },
+    {
+      "id": "tmdb:1184941",
+      "releases": [
+        {
+          "kind": "disc",
+          "territory": "US",
+          "date": "2026-11-10",
+          "status": "opened",
+          "specialty": true,
+          "source": "criterion"
+        }
+      ],
+      "observations": [
+        {
+          "id": "nyfcc-2026-first-film",
+          "kind": "critics-association",
+          "panel": "nyfcc-2026",
+          "scope": "film",
+          "outcome": "winner",
+          "category": "Best First Film",
+          "recipient": "Sophy Romvari",
+          "date": "2026-12-01",
+          "source": "nyfcc"
+        }
+      ],
+      "radar": {
+        "reviewed": "2026-12-10",
+        "reviewBy": "2027-01-07",
+        "releaseSource": "criterion",
+        "reason": "Sophy Romvari’s debut won Best First Film from the New York Film Critics Circle.",
+        "rationale": "A boutique Criterion Premieres disc edition gives audiences a distinct way to find this debut."
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 // Shared navigation contract. The classic pages retain their original header if
 // the enhancement cannot load. Their routing and search scripts stay in place.
 (async function initScreeningRoomNavigation() {
-  const original = document.querySelector("header.site-header");
+  const original = document.querySelector("header[data-screening-room-header], header.site-header");
   if (!original) return;
   try {
     const [config, status] = await Promise.all([
@@ -10,7 +10,7 @@
         .then(r => r.ok ? r.json() : {}).catch(() => ({})),
     ]);
     const header = document.createElement("header");
-    header.className = "sr-product-header";
+    header.className = "sr-product-header sr-editorial-header";
     function link(label, href, className) {
       const anchor = document.createElement("a");
       anchor.textContent = label;
@@ -18,7 +18,14 @@
       if (className) anchor.className = className;
       return anchor;
     }
-    header.append(link(config.brand, "/screening-room/", "sr-brand"));
+    const wordmark = link(config.brand, "/screening-room/", "sr-brand");
+    wordmark.setAttribute("aria-label", config.wordmark.label);
+    wordmark.replaceChildren(...config.wordmark.lines.map((text) => {
+      const line = document.createElement("span");
+      line.textContent = text;
+      return line;
+    }));
+    header.append(wordmark);
     const nav = document.createElement("nav");
     nav.setAttribute("aria-label", "Screening Room");
     for (const item of config.items) {
@@ -26,7 +33,7 @@
       anchor.dataset.section = item.key;
       nav.append(anchor);
     }
-    header.append(nav, link(config.portfolio.label + " ↗", config.portfolio.href, "sr-portfolio"));
+    header.append(nav, link(config.portfolio.label, config.portfolio.href, "sr-portfolio"));
     const search = original.querySelector(".quick-search");
     if (search) header.append(search);
     original.replaceWith(header);
@@ -34,9 +41,11 @@
     function sync() {
       const hash = location.hash;
       const route = document.body.dataset.route;
-      const key = hash === "#festival-radar" ? "festivals" : hash === "#awards-intelligence" || route === "awards" ? "awards"
+      const awardsRoute = hash === "#awards-intelligence" || route === "awards";
+      const origins = new URLSearchParams(location.search);
+      const key = awardsRoute || origins.get("from") === "awards" ? "awards"
         : hash === "#about" || route === "about" ? "about" : "discover";
-      if (status.enabled && key === "awards") {
+      if (status.enabled && awardsRoute) {
         location.replace("/screening-room/awards" + location.search);
         return;
       }

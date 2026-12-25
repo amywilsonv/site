@@ -5,7 +5,7 @@
     "awards_tier": "No Current Awards Case",
     "comparable_nominees": [],
     "confidence": 0,
-    "current_awards_profile": "Festival Watch",
+    "current_awards_profile": "",
     "explanation": "Film-discovery record only; not a nominee forecast.",
     "predicted_categories": [],
     "probabilities": {}
@@ -41,28 +41,19 @@
     "relationship_counts": {}
   },
   "editorial": {
-    "discovery_reason": "Approved official festival lineup source",
-    "editorial_category": "Festival Watch",
-    "editorial_summary": "Source-backed official approved-festival lineup discovery record.",
+    "discovery_reason": "",
+    "editorial_category": "",
+    "editorial_summary": "",
     "importance_tier": "Watchlist",
-    "primary_story": "Official festival lineup discovery",
+    "primary_story": "",
     "story_strength": "Developing",
-    "why_it_matters": "Source-backed official approved-festival lineup discovery record."
+    "why_it_matters": ""
   },
   "festival": {
     "awards_received": [],
-    "display_status": "Official Selection",
-    "festival_history": [
-      {
-        "festival_name": "Sundance",
-        "festival_year": 2026,
-        "last_updated": "2026-08-16T00:00:00Z",
-        "section": "U.S. Dramatic Competition",
-        "signal": "Official festival lineup source.",
-        "source_url": "https://d2wsrejhnxatgp.cloudfront.net/assest/prod2/Program_Guide.pdf"
-      }
-    ],
-    "festival_status": "Official Selection",
+    "display_status": "",
+    "festival_history": [],
+    "festival_status": "",
     "premiere_type": ""
   },
   "film_identity": {
@@ -73,7 +64,7 @@
     "id": "festival-2a0ca83810b6ef5a2f088ad6",
     "imdb_id": "",
     "language": "",
-    "original_title": "The Friend\u2019s House is Here",
+    "original_title": "The Friend’s House is Here",
     "poster": "",
     "profile_id": "festival-2a0ca83810b6ef5a2f088ad6",
     "profile_payload_url": "data/films/festival-2a0ca83810b6ef5a2f088ad6.json",
@@ -81,8 +72,7 @@
     "release_date": "",
     "release_display": "Release date TBA",
     "runtime": null,
-    "synopsis": "",
-    "title": "The Friend\u2019s House is Here",
+    "title": "The Friend’s House is Here",
     "tmdb_id": ""
   },
   "media": {
@@ -98,7 +88,7 @@
     "profile_version": "phase6a_registry_canonical_id_bridge",
     "registry": {
       "canonical_film_id": "festival-2a0ca83810b6ef5a2f088ad6",
-      "discovery_sources": "Sundance",
+      "discovery_sources": "",
       "first_seen_date": "2026-08-16",
       "source_paths": "https://d2wsrejhnxatgp.cloudfront.net/assest/prod2/Program_Guide.pdf"
     },
@@ -113,14 +103,12 @@
   },
   "signals": {
     "cultural_significance": 0,
-    "latest_intelligence": "The Friend\u2019s House is Here entered film discovery via approved source-backed metadata.",
+    "latest_intelligence": "The Friend’s House is Here entered film discovery via approved source-backed metadata.",
     "momentum": 0,
     "narrative_importance": 0,
     "next_signal": "Monitor distributor, release, and TMDb enrichment updates.",
     "release_relevance": 0,
-    "watch_triggers": [
-      "Official Festival Lineup"
-    ],
+    "watch_triggers": [],
     "whats_changed": "Added through canonical registry current-season export bridge."
   },
   "talent": {

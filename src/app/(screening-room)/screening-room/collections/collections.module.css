@@ -1,0 +1,58 @@
+.frame { display: flex; flex-direction: column; min-height: 100dvh; }
+.page {
+  --face: var(--collection-serif), Georgia, serif;
+  width: min(1220px, calc(100% - 2 * clamp(16px, 3.5vw, 59px)));
+  margin-inline: auto;
+  padding: clamp(22px, 3.6vw, 48px) 0 56px;
+  color: var(--sr-ink);
+  font: 400 1rem/1.5 Arial, sans-serif;
+}
+.page a { color: inherit; }
+.page a:focus-visible { outline: 2px solid var(--sr-wine); outline-offset: 4px; }
+.page .back, .page .cta {
+  color: var(--sr-wine);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+.hero { display: grid; grid-template-columns: .92fr 1.45fr; gap: 22px; align-items: center; margin: 12px 0 48px; }
+.heroCopy { position: relative; z-index: 1; }
+.title {
+  font: italic 400 clamp(3.2rem, 6.6vw, 6.6rem)/.93 var(--face);
+  letter-spacing: -.065em;
+  text-wrap: balance;
+  margin: 7px 0 0;
+}
+.lede, .note { font: 400 clamp(1.2rem, 1.6vw, 1.55rem)/1.45 var(--face); }
+.lede { margin: 18px 0 12px; max-width: 39ch; }
+.cover { margin: 0; padding: 12px 12px 0; background: #a3ac97; }
+.cover img { width: 100%; height: auto; aspect-ratio: 1.53; display: block; object-fit: cover; background: var(--sr-ink); }
+.cover figcaption { color: var(--sr-ink); text-align: right; font: italic 1rem/1.1 var(--face); padding: 7px 0; }
+.films { scroll-margin-top: 16px; }
+.films h2 { font: 400 clamp(2.3rem, 4vw, 3.5rem)/1 var(--face); letter-spacing: -.045em; margin: 0 0 18px; }
+.films ol { list-style: none; margin: 0; padding: 0; }
+.films li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(18px, 5vw, 66px);
+  margin-bottom: clamp(20px, 5vw, 54px);
+}
+.still { display: block; aspect-ratio: 16/9; background: var(--sr-line); overflow: hidden; }
+.still img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.filmCopy h3 { margin: 0; font: 400 clamp(1.8rem, 3.8vw, 3.8rem)/1.05 var(--face); letter-spacing: -.035em; }
+.filmCopy h3 a { text-decoration: none; }
+.filmCopy h3 a:hover { color: var(--sr-wine); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .12em; }
+.byline { color: var(--sr-muted); margin: 8px 0; font-size: .85rem; }
+.note { max-width: 36ch; margin: 9px 0 0; }
+.credits { border-top: 1px solid var(--sr-line); margin-top: 40px; color: var(--sr-muted); font-size: .82rem; }
+@media (max-width: 680px) {
+  .hero, .films li { grid-template-columns: minmax(0, 1fr); }
+  .hero { gap: 13px; margin-bottom: 29px; }
+  .title { text-wrap: pretty; }
+  .cover { padding: 7px 7px 0; }
+  .cover img { aspect-ratio: 1.56; }
+}

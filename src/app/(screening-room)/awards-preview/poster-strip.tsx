@@ -96,7 +96,7 @@ export function PosterStrip({ children, start }: { children: (copy: boolean) => 
         <span className={paused ? e.playIcon : e.pauseIcon} aria-hidden="true" />
       </button>}
     </div>
-    <ol ref={rail} className={e.posterStrip} data-loop={reduced ? undefined : ""} start={start}
+    <ol ref={rail} id="awards-contender-posters" className={e.posterStrip} data-loop={reduced ? undefined : ""} start={start}
       aria-label="Contender posters" tabIndex={0}
       onPointerLeave={() => { hovering.current = false; if (!rail.current?.dataset.dragging) pointer.current = null; }}
       onPointerDown={event => {

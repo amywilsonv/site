@@ -1,0 +1,170 @@
+{
+  "policy": {
+    "lineupDays": 30,
+    "resultsDays": 21,
+    "upcomingEditionDays": 100,
+    "pastEditionDays": 270,
+    "awardsDays": 90,
+    "wallLimit": 10
+  },
+  "replays": {
+    "nyff-lineup": "2026-08-12",
+    "cannes-results": "2026-05-25",
+    "sundance-before-lineup": "2026-12-01"
+  },
+  "festivals": [
+    {
+      "id": "sundance",
+      "name": "Sundance",
+      "fullName": "Sundance Film Festival",
+      "accent": "clay",
+      "editions": [
+        {
+          "start": "2027-01-21",
+          "end": "2027-01-31",
+          "place": "Boulder, Colorado",
+          "source": "https://www.sundance.org/blogs/what-to-know-about-the-2027-sundance-film-festival"
+        },
+        {
+          "start": "2026-01-22",
+          "end": "2026-02-01",
+          "place": "Park City and Salt Lake City",
+          "source": "https://fest26-wp.festival.sundance.org/"
+        }
+      ]
+    },
+    {
+      "id": "berlinale",
+      "name": "Berlinale",
+      "fullName": "Berlin International Film Festival",
+      "accent": "sage",
+      "editions": [
+        {
+          "start": "2027-02-10",
+          "end": "2027-02-21",
+          "place": "Berlin, Germany",
+          "source": "https://www.berlinale.de/en/dates.html"
+        }
+      ]
+    },
+    {
+      "id": "sxsw",
+      "name": "SXSW",
+      "fullName": "SXSW Film & TV Festival",
+      "accent": "sand",
+      "editions": [
+        {
+          "start": "2027-03-15",
+          "end": "2027-03-21",
+          "place": "Austin, Texas",
+          "source": "https://sxsw.com/film-tv-festival/"
+        }
+      ]
+    },
+    {
+      "id": "cannes",
+      "name": "Cannes",
+      "fullName": "Festival de Cannes",
+      "accent": "clay",
+      "photo": {
+        "file": "cannes.jpg",
+        "caption": "Cannes, 2026 · Abxbay",
+        "source": "https://commons.wikimedia.org/wiki/File:2026_Cannes_Film_Festival_01.jpg",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "editions": [
+        {
+          "start": "2026-05-12",
+          "end": "2026-05-23",
+          "place": "Cannes, France",
+          "source": "https://www.festival-cannes.com/en/press/press-releases/the-films-of-the-official-selection-2026/"
+        }
+      ]
+    },
+    {
+      "id": "venice",
+      "name": "Venice",
+      "fullName": "Venice International Film Festival",
+      "accent": "sage",
+      "editions": [
+        {
+          "start": "2026-09-02",
+          "end": "2026-09-12",
+          "place": "Lido di Venezia, Italy",
+          "source": "https://www.labiennale.org/en/cinema/2026/information"
+        }
+      ]
+    },
+    {
+      "id": "telluride",
+      "name": "Telluride",
+      "fullName": "Telluride Film Festival",
+      "accent": "sand",
+      "editions": [
+        {
+          "start": "2026-09-04",
+          "end": "2026-09-07",
+          "place": "Telluride, Colorado",
+          "source": "https://telluridecms-production.s3.amazonaws.com/assets/pdfs/2026-TFF53-GENERAL-SPONSORSHIP-DECK.pdf"
+        }
+      ]
+    },
+    {
+      "id": "tiff",
+      "name": "TIFF",
+      "fullName": "Toronto International Film Festival",
+      "accent": "clay",
+      "editions": [
+        {
+          "start": "2026-09-10",
+          "end": "2026-09-20",
+          "place": "Toronto, Canada",
+          "source": "https://shop.tiff.net/products/tiff-2026-digital-programme-book",
+          "dateSource": "https://apnews.com/article/65b104e2680b07042cd8a5651743739e"
+        }
+      ]
+    },
+    {
+      "id": "nyff",
+      "name": "NYFF",
+      "fullName": "New York Film Festival",
+      "accent": "clay",
+      "editions": [
+        {
+          "start": "2026-09-25",
+          "end": "2026-10-12",
+          "place": "New York City",
+          "source": "https://www.filmlinc.org/nyff2026/"
+        }
+      ]
+    },
+    {
+      "id": "bfi-london",
+      "name": "BFI London",
+      "fullName": "BFI London Film Festival",
+      "accent": "sage",
+      "editions": [
+        {
+          "start": "2026-10-07",
+          "end": "2026-10-18",
+          "place": "London, United Kingdom",
+          "source": "https://www.bfi.org.uk/london-film-festival/news/full-programme-announced-70th-bfi-london-film-festival"
+        }
+      ]
+    },
+    {
+      "id": "afi-fest",
+      "name": "AFI Fest",
+      "fullName": "AFI Fest",
+      "accent": "sand",
+      "editions": [
+        {
+          "start": "2026-10-21",
+          "end": "2026-10-25",
+          "place": "Los Angeles, California",
+          "source": "https://www.afi.com/press/american-film-institute-announces-40th-afi-fest-presented-by-canva-to-take-place-october-21-25-2026/"
+        }
+      ]
+    }
+  ]
+}

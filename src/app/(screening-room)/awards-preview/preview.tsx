@@ -9,12 +9,14 @@ import { EditorialFeature, EditorialStill } from "./editorial-feature";
 import { filmBackdrop, pictureNominationSlots, type buildAwardsDispatch, type buildEditorialChanges, type EditorialStory } from "./editorial-data";
 import { PosterStrip } from "./poster-strip";
 import { fixtureArtwork } from "../hosted-preview-fixture";
+import type { ForecastQuery } from "../forecast-data";
+import { bestPictureLeaders, shortUpdate } from "./forecast-display.mjs";
 import e from "./editorial.module.css";
 import s from "./preview.module.css";
 
 const editorialSerif = Newsreader({ subsets: ["latin"], weight: ["400", "500", "600"], style: ["normal", "italic"], variable: "--editorial-serif" });
 
-type Event = { body: string; category: string; kind: string; date: string | null; available: string | null; source: string | null; used: boolean; recipients?: string[] };
+type Event = { body: string; category: string; kind: string; date: string | null; available: string | null; source: string | null; used: boolean; recipients?: string[]; participants?: { name: string; role: string }[] };
 type Film = { id: string; title: string; rank: number; poster: string | null; backdrop: string | null;
   runtime: number | null; year: string | null; directors: string[]; overview: string | null; review: boolean;
   previousRank: number | null; newlyRanked: boolean; events: Event[]; history: [string, number][];
@@ -50,16 +52,16 @@ const date = (value: string) => new Intl.DateTimeFormat("en-US", {
 const datetime = (value: string) => new Intl.DateTimeFormat("en-US", {
   month: "long", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York", timeZoneName: "short",
 }).format(new Date(value));
-const shortUpdate = (value: string) => new Intl.DateTimeFormat("en-US", {
-  month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York",
-}).format(new Date(value)).replace(" at ", ", ") + " ET";
 const programmeMonth = new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" });
-const filmUrl = (path: string, id: string) => `${path}?film=${encodeURIComponent(id)}`;
+const filmUrl = (path: string, id: string, back = path) => `${path}?${new URLSearchParams({
+  film: id, back,
+})}`;
 const image = (path: string | null, size: string) => path === fixtureArtwork ? path :
   path ? `https://image.tmdb.org/t/p/${size}${path}` : undefined;
 const resultLabels: Record<string, string> = { nominee: "Nominated", winner: "Won", selection: "Selected", honoree: "Selected", prize: "Prize" };
 const changeLabels: Record<string, string> = {
   MODEL_VERSION_CHANGED: "Forecast methodology updated",
+  CANONICAL_IDENTITY_CORRECTION: "Duplicate film profiles consolidated. Any rank renumbering reflects the corrected candidate list.",
   CANDIDATE_POPULATION_CHANGED: "Candidate list or eligibility updated",
   NEW_AWARDS_OR_FESTIVAL_EVIDENCE: "New awards or festival evidence",
   SOURCE_EVIDENCE_CORRECTED_OR_BACKFILLED: "Source information corrected or added",
@@ -120,7 +122,7 @@ function Row({ film, change }: { film?: Film; change?: RankingChange }) {
       <span className={s.chevron} aria-hidden="true">›</span>
     </>}
   </>;
-  return film ? <Link className={className} href={filmUrl(path, film.id)} prefetch={false} style={style}>{body}</Link>
+  return film ? <a className={className} href={filmUrl(path, film.id)} data-sr-film="awards" style={style}>{body}</a>
     : change?.href ? <a className={className} href={change.href} style={style}>{body}</a> : <div className={className}>{body}</div>;
 }
 
@@ -134,23 +136,24 @@ function CategoryNav({ active }: { active: string }) {
 
 function GalleryFilm({ film, copy = false }: { film: Film; copy?: boolean }) {
   const path = usePathname();
-  return <Link href={filmUrl(path, film.id)} prefetch={false} className={e.galleryFilm} tabIndex={copy ? -1 : undefined}>
+  return <a href={filmUrl(path, film.id)} data-sr-film="awards" className={e.galleryFilm} tabIndex={copy ? -1 : undefined}>
     <span className={e.galleryRank}><span className="sr-only">Rank </span>{film.rank}</span>
     <Poster film={film} large />
     <span className={e.galleryTitle}>{film.title}</span>
     <Movement rank={film.rank} previousRank={film.previousRank} newlyRanked={film.newlyRanked} hideUnchanged />
     {film.review && <span className={s.review}>Eligibility under review</span>}
-  </Link>;
+  </a>;
 }
 
-function NominationSections({ data, cutoff }: {data: PreviewData; cutoff: number}) {
+function NominationSections({ data, cutoff, filters }: {data: PreviewData; cutoff: number; filters: ForecastQuery}) {
   const sections = useRef<HTMLDivElement>(null);
-  const [term, setTerm] = useState("");
-  const [limit, setLimit] = useState(0);
+  const rankings = useRef<HTMLDetailsElement>(null);
+  const [term, setTerm] = useState(typeof filters.rankedSearch === "string" ? filters.rankedSearch.slice(0, 120) : "");
+  const [limit, setLimit] = useState(Math.max(0, Math.min(data.films.length, Number(filters.rankedLimit) || 0)));
   const query = term.trim().toLocaleLowerCase();
   const bubbleEnd = cutoff * 2;
-  const matches = query ? data.films.filter(f => f.title.toLocaleLowerCase().includes(query)) : data.films.slice(bubbleEnd);
-  const visible = limit || (query ? 50 : Math.max(1, 30 - bubbleEnd));
+  const matches = query ? data.films.filter(f => f.title.toLocaleLowerCase().includes(query)) : data.films;
+  const visible = limit || (query ? 50 : 30);
   const recent = data.awardsDispatch ?? [];
   const upcoming = data.activities.filter(a => a.status === "ANNOUNCED_FUTURE" && a.event_date)
     .sort((a, b) => a.event_date!.localeCompare(b.event_date!));
@@ -159,14 +162,31 @@ function NominationSections({ data, cutoff }: {data: PreviewData; cutoff: number
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (motion.matches || !sections.current || !("IntersectionObserver" in window)) return;
+    const gallery = sections.current.querySelector(`.${e.posterGallery}`);
+    if (gallery && gallery.getBoundingClientRect().top >= window.innerHeight) gallery.classList.add(e.posterPending);
     const observer = new IntersectionObserver(entries => {
       entries.filter(entry => entry.isIntersecting).forEach(({ target }) => {
         observer.unobserve(target);
-        if (!motion.matches) target.classList.add(e.revealed);
+        if (!motion.matches && (target !== gallery || target.classList.contains(e.posterPending))) target.classList.add(e.revealed);
+        target.classList.remove(e.posterPending);
       });
     }, { threshold: .12 });
     sections.current.querySelectorAll("[data-editorial-reveal]").forEach(element => observer.observe(element));
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      gallery?.classList.remove(e.posterPending);
+    };
+  }, []);
+
+  useEffect(() => {
+    function openRankings() {
+      if (location.hash !== "#full-rankings" || !rankings.current) return;
+      rankings.current.open = true;
+      if (!new URLSearchParams(location.search).has("sr_return")) rankings.current.scrollIntoView();
+    }
+    openRankings();
+    window.addEventListener("hashchange", openRankings);
+    return () => window.removeEventListener("hashchange", openRankings);
   }, []);
 
   return <div ref={sections} className={e.afterword}>
@@ -175,7 +195,7 @@ function NominationSections({ data, cutoff }: {data: PreviewData; cutoff: number
       {data.previous && data.previous !== data.rankingChanges?.date &&
         <p className={e.comparison}>Poster rank changes compare with the same-model forecast from {shortUpdate(data.previous)}.</p>}
       <ol className={e.posterGallery} data-editorial-reveal>
-        {data.films.slice(0, cutoff).map((film, index) => <li key={film.id}
+        {bestPictureLeaders(data.films).map((film, index) => <li key={film.id}
           style={{"--entry-delay": `${index * 45}ms`} as CSSProperties}><GalleryFilm film={film} /></li>)}
       </ol>
     </section>
@@ -185,12 +205,13 @@ function NominationSections({ data, cutoff }: {data: PreviewData; cutoff: number
         {copy => data.films.slice(cutoff, bubbleEnd).map(film =>
           <li key={film.id} aria-hidden={copy || undefined}><GalleryFilm film={film} copy={copy} /></li>)}
       </PosterStrip>
-      <details className={e.rankingsDisclosure}>
+      <details id="full-rankings" ref={rankings} open={filters.rankings === "open" || undefined}
+        data-limit={limit} className={e.rankingsDisclosure}>
         <summary>View all rankings</summary>
         <label className={s.search}>Search all ranked films<input type="search" value={term} onChange={event => {setTerm(event.target.value); setLimit(0);}} /></label>
         <p className={s.small} aria-live="polite">{query
           ? matches.length ? `Showing ${Math.min(visible, matches.length)} of ${matches.length}` : "No ranked films match."
-          : `Ranks ${bubbleEnd + 1}–${bubbleEnd + Math.min(visible, matches.length)}`}</p>
+          : `Ranks 1–${Math.min(visible, matches.length)}`}</p>
         <ul className={`${s.ranking} ${e.fullRankings}`}>{matches.slice(0, visible).map(film => <li key={film.id}><Row film={film} /></li>)}</ul>
         {visible < matches.length && <button type="button" onClick={() => setLimit(visible + 50)}>Show more films</button>}
       </details>
@@ -251,7 +272,7 @@ function NominationSections({ data, cutoff }: {data: PreviewData; cutoff: number
   </div>;
 }
 
-function NominationForecast({ data, cutoff }: {data: PreviewData; cutoff: number}) {
+function NominationForecast({ data, cutoff, filters }: {data: PreviewData; cutoff: number; filters: ForecastQuery}) {
   const season = data.season ?? Number(data.cutoff.slice(0, 4));
   const comparison = data.rankingChanges;
   const films = new Map(data.films.map(film => [film.id, film]));
@@ -264,24 +285,24 @@ function NominationForecast({ data, cutoff }: {data: PreviewData; cutoff: number
         </header>
         <EditorialFeature key={data.recordId} stories={data.editorialStories ?? []} />
       </div>
-      <section className={e.changesPanel} id="ranking-changes" aria-labelledby="changes-title">
+      <section className={e.changesPanel} data-empty={!comparison?.items.length || undefined} id="ranking-changes" aria-labelledby="changes-title">
         <div className={e.rankingHeader}>
           <h2 id="changes-title">What’s changed</h2>
-          <p className={e.comparison}>{comparison && <>
-            <time dateTime={comparison.date}>{shortUpdate(comparison.date).replace(/ ET$/, "")}</time> to </>}
-            <time dateTime={data.generated}>{shortUpdate(data.generated)}</time>
-            {comparison?.modelChanged && " · Model updated"}
-            {comparison?.populationChanged && " · Candidate pool updated"}
-          </p>
+          {Boolean(comparison?.items.length) && comparison && <p className={e.comparison}>
+            Developments from <time dateTime={comparison.date}>{shortUpdate(comparison.date).replace(/ ET$/, "")}</time> to{" "}
+            <time dateTime={comparison.through}>{shortUpdate(comparison.through)}</time>
+            {comparison.modelChanged && " · Model updated"}
+            {comparison.populationChanged && " · Candidate pool updated"}
+          </p>}
+          <p className={e.comparison}>Forecast updated <time dateTime={data.generated}>{shortUpdate(data.generated)}</time></p>
         </div>
         {comparison?.items.length
           ? <ul className={`${s.ranking} ${e.changesList}`}>{comparison.items.map(change =>
             <li key={change.id}><Row film={change.filmId ? films.get(change.filmId) : undefined} change={change} /></li>)}</ul>
-          : <p className={e.changesEmpty}>{comparison ? "No significant developments since the previous forecast."
-            : "Developments will appear when two comparable forecasts are available."}</p>}
+          : <p className={e.changesEmpty}>No significant developments available in the comparable forecasts.</p>}
       </section>
     </div>
-    <NominationSections data={data} cutoff={cutoff} />
+    <NominationSections data={data} cutoff={cutoff} filters={filters} />
   </>;
 }
 
@@ -363,11 +384,15 @@ function Chart({ films, snapshots, cutoff, slots = {}, milestones = [], onDate }
   </div>;
 }
 
-function History({ data, cutoff }: {data: PreviewData; cutoff: number}) {
+function History({ data, cutoff, filters }: {data: PreviewData; cutoff: number; filters: ForecastQuery}) {
   const path = usePathname();
-  const [ids, setIds] = useState(data.films.slice(0, 4).map(f => f.id));
-  const [slots, setSlots] = useState<Record<string, number>>(() => Object.fromEntries(data.films.slice(0, 4).map((f,i) => [f.id,i])));
-  const [snapshotId, setSnapshotId] = useState(data.history.at(-1)?.id ?? "");
+  const [ids, setIds] = useState(() => typeof filters.compare === "string"
+    ? [...new Set(filters.compare.split(","))].filter(id => data.films.some(film => film.id === id)).slice(0, 6)
+    : data.films.slice(0, 4).map(film => film.id));
+  const [slots, setSlots] = useState<Record<string, number>>(() => Object.fromEntries(ids.map((id, i) => [id, i])));
+  const [snapshotId, setSnapshotId] = useState(() => data.history.find(item => item.id === filters.snapshot)?.id
+    ?? data.history.at(-1)?.id ?? "");
+  const back = `${path}?${new URLSearchParams({ view: "history", compare: ids.join(","), snapshot: snapshotId })}#past-predictions`;
   const snapshot = data.history.find(item => item.id === snapshotId);
   const selected = ids.flatMap(id => data.films.find(f => id === f.id) ?? []);
   const options = data.films;
@@ -397,7 +422,7 @@ function History({ data, cutoff }: {data: PreviewData; cutoff: number}) {
       {data.history.map(r => <option value={r.id} key={r.id}>{datetime(r.date)}</option>)}</select></label>
     {snapshot && <><p className={s.small}>{datetime(snapshot.date)} · {snapshot.model !== data.model ? "This forecast used an earlier model." : "Current model."}</p>
       <ol className={s.historical}>{snapshot.top.slice(0, cutoff).map(f => <li key={f.id}>
-        {data.films.some(row => row.id === f.id) ? <Link href={filmUrl(path, f.id)} prefetch={false}>{f.title}</Link> : f.title}</li>)}</ol></>}
+        {data.films.some(row => row.id === f.id) ? <a href={filmUrl(path, f.id, back)} data-sr-film="awards">{f.title}</a> : f.title}</li>)}</ol></>}
     </section></section>;
 }
 
@@ -420,7 +445,9 @@ function factor(feature: string, positive: boolean) {
   return "Other film characteristics";
 }
 
-function Profile({ film, data, cutoff }: {film: Film; data: PreviewData; cutoff: number}) {
+function Profile({ film, data, cutoff, embedded = false }: {
+  film: Film; data: Pick<PreviewData, "history" | "previous">; cutoff: number; embedded?: boolean;
+}) {
   const path = usePathname();
   const groups = film.events.reduce((map, event) => {
     map.set(event.body, [...(map.get(event.body) ?? []), event]); return map;
@@ -428,8 +455,8 @@ function Profile({ film, data, cutoff }: {film: Film; data: PreviewData; cutoff:
   const latest = data.history.at(-1);
   const changes = latest?.changes.flatMap(code => changeLabels[code] ?? []) ?? [];
   return <div className={s.content}>
-    <Link href={path} className={s.back}>← Back to Forecast</Link>
-    <section className={s.profileLead} style={film.backdrop ? {"--still": `url("${image(film.backdrop, "w1280")}")`} as CSSProperties : undefined}>
+    {!embedded && <Link href={path} className={s.back}>← Back to Forecast</Link>}
+    {!embedded && <section className={s.profileLead} style={film.backdrop ? {"--still": `url("${image(film.backdrop, "w1280")}")`} as CSSProperties : undefined}>
       <Poster film={film} large /><div>
         <p className={s.kicker}>Best Picture · #{film.rank} <Movement rank={film.rank} previousRank={film.previousRank} newlyRanked={film.newlyRanked} /></p>
         <h2>{film.title}</h2>
@@ -438,22 +465,24 @@ function Profile({ film, data, cutoff }: {film: Film; data: PreviewData; cutoff:
           {film.review && " · Eligibility under review"}</p>
         <p className={s.small}>{data.previous ? `Movement since ${date(data.previous)}` : "No earlier forecast with the current model to compare."}</p>
       </div>
-    </section>
-    {film.overview && <p className={s.overview}>{film.overview}</p>}
+    </section>}
+    {embedded && <p className={s.profileBadge}>Best Picture · #{film.rank} <Movement rank={film.rank}
+      previousRank={film.previousRank} newlyRanked={film.newlyRanked} />{film.review && " · Eligibility under review"}</p>}
+    {!embedded && film.overview && <p className={s.overview}>{film.overview}</p>}
     <section className={s.railSection}><h3>Ranking history</h3><Chart cutoff={cutoff} films={[film]} snapshots={data.history} />
       {film.events.length > 0 && <p className={s.small}>Recent recognition · {film.events.slice(0, 3).map(e =>
         `${e.date ? date(e.date) + " · " : ""}${e.body} ${resultLabels[e.kind]?.toLowerCase() ?? "recognition"}`).join("  /  ")}</p>}
     </section>
-    <section className={s.railSection}><h3>Awards &amp; nominations</h3>
+    {!embedded && <section className={s.railSection}><h3>Awards &amp; nominations</h3>
       <p className={s.small}>Selected recognition from the available registry. Category and recipient coverage vary by source.</p>
       {groups.size ? [...groups].map(([body, events]) => <div className={s.awardGroup} key={body}><h4>{body}</h4>
         <ul>{events.map((event, i) => <li key={i}>
           <strong className={event.kind === "winner" || event.kind === "prize" ? s.won : s.result}>{resultLabels[event.kind] ?? event.kind}</strong>
-          <span>{event.category}{!!event.recipients?.length && ` · ${event.recipients.join(", ")}`}{event.date && <small> · {date(event.date)}</small>}</span>
+          <span>{event.category}{!!event.recipients?.length && ` · ${event.recipients.join(", ")}`}{event.participants?.map(person => ` · ${person.name} (${person.role})`)}{event.date && <small> · {date(event.date)}</small>}</span>
           <small>{event.used ? "Forecast input" : "Supplementary"}</small>
           {event.source && <a href={event.source}>Source <span aria-hidden="true">↗</span></a>}
         </li>)}</ul></div>) : <p>No verified recognition is attached to this film yet.</p>}
-    </section>
+    </section>}
     <section className={s.railSection}><h3>What changed</h3>
       {film.changes.new_evidence?.map((event, i) => <p key={i}>New recognition · {event.body} — {event.category}</p>)}
       {!!film.changes.source_corrections?.length && <p>Some source evidence for this film was corrected or added.</p>}
@@ -470,6 +499,12 @@ function Profile({ film, data, cutoff }: {film: Film; data: PreviewData; cutoff:
         <ul>{[...new Set((film.drivers[key] ?? []).map(f => factor(f, !i)))].map(f => <li key={f}>{f}</li>)}</ul></div>)}
     </section>
   </div>;
+}
+
+export function EmbeddedFilmForecast({ film, history, previous }: {
+  film: Film; history: PreviewData["history"]; previous: PreviewData["previous"];
+}) {
+  return <div className={s.shell}><Profile film={film} data={{ history, previous }} cutoff={pictureNominationSlots} embedded /></div>;
 }
 
 function Method({data}: {data: PreviewData}) {
@@ -495,7 +530,7 @@ function Method({data}: {data: PreviewData}) {
   </section>;
 }
 
-export function Preview({ data, query }: {data: PreviewData; query: { view?: string; film?: string; category?: string }}) {
+export function Preview({ data, query }: {data: PreviewData; query: ForecastQuery}) {
   const path = usePathname();
   const category = categories.find(c => c.id === query.category) ?? categories[0];
   const film = query.film ? data.films.find(f => f.id === query.film) : undefined;
@@ -511,9 +546,9 @@ export function Preview({ data, query }: {data: PreviewData; query: { view?: str
     {data.fixture && <p className={s.disclosure}>Demo fixture · All films, awards and rankings are synthetic.</p>}
     {!front && <header className={s.masthead}><p className={s.kicker}>2026 season · Experimental forecast</p><h1>Awards Intelligence</h1></header>}
     {view === "forecast" && !front && <CategoryNav active={category.id} />}
-    {film ? <Profile film={film} data={data} cutoff={category.cutoff} /> : view === "history" ? <History data={data} cutoff={categories[0].cutoff}/> :
+    {film ? <Profile film={film} data={data} cutoff={category.cutoff} /> : view === "history" ? <History data={data} cutoff={categories[0].cutoff} filters={query}/> :
       view === "method" ? <Method data={data}/> : query.film ? <p>That film is unavailable in this forecast.</p> :
-      front ? <NominationForecast data={data} cutoff={category.cutoff}/> :
+      front ? <NominationForecast data={data} cutoff={category.cutoff} filters={query}/> :
       category.available ? <section className={s.content}><h2>{category.label}</h2><p>This awards-season stage is unavailable in the preview.</p></section> :
       <section className={s.content}><h2>{category.label}</h2><p>Nomination predictions for this category are not available in this preview.</p></section>}
     <footer className={`${s.footer} ${front ? e.editionFooter : ""}`}>Experimental nomination forecast · Evidence through {datetime(data.cutoff)}

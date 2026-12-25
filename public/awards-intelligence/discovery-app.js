@@ -16,7 +16,7 @@ const state = {
 };
 
 const SCREENING_ROOM_NAV = {
-  home: { key: "home", label: "Spotlight", route: "home", view: "", hash: "" },
+  home: { key: "home", label: "Discover", route: "home", view: "", hash: "" },
   discover: { key: "discover", label: "Discover", route: "discover", view: "all", hash: "#discover" },
   awards: { key: "awards", label: "Awards Intelligence", route: "awards", view: "", hash: "#awards-intelligence" },
   about: { key: "about", label: "About", route: "about", view: "", hash: "#about" },
@@ -89,18 +89,40 @@ async function init() {
   renderLoadingShell();
   setHomeSeo();
   try {
-    const [homepage, discoverPayload, searchIndex] = await Promise.all([
+    // Mount the lower homepage before restoring a film return to either section.
+    const collectionOnReturn = ["#find-a-film", "#festival-circuit"].includes(location.hash)
+      ? loadJson("/screening-room/collections/featured.json").catch(() => null) : undefined;
+    const [homepage, discoverPayload, searchIndex, editorial, editorialView, filmContext, forecast, recommendations, findFilm, featuredCollection, festivalCircuit] = await Promise.all([
       loadJson("data/discovery_homepage.json"),
       loadJson("data/discovery_discover.json"),
       loadJson("data/search_index.json").catch(() => null),
+      import("./discover-editorial.mjs"),
+      import("./discover-editorial-view.mjs"),
+      import("./screening-room-context.mjs"),
+      loadJson("/screening-room/forecast-status?watchlist=1").catch(() => null),
+      loadJson("/screening-room/recommendations").catch(() => null),
+      Promise.all([import("./find-a-film.mjs"), loadJson("/screening-room/find-a-film")]).catch(() => null),
+      collectionOnReturn,
+      Promise.all([import("./festival-circuit.mjs"), loadJson("/screening-room/festival-circuit")]).catch(() => null),
     ]);
     state.homepage = homepage;
     state.discover = discoverPayload;
     state.searchIndex = searchIndex;
+    state.editorial = editorial.buildEditorialEdition(
+      discoverPayload, discoverPayload.metadata.source_data_date || homepage.metadata.effective_date,
+    );
+    state.editorialView = editorialView;
+    state.editorialCategories = editorial.categories;
+    state.filmContext = filmContext;
+    state.watchlist = forecast?.watchlist;
+    state.recommendations = recommendations;
+    state.findFilm = findFilm;
+    state.featuredCollection = featuredCollection;
+    state.festivalCircuit = festivalCircuit;
+    const explore = new URLSearchParams(location.search).get("explore");
+    if (explore === "highlights" || editorial.categories.some(({ key }) => key === explore)) state.exploreCategory = explore;
+    filmContext.trackFilmOrigins();
     wireNavigation();
-    renderHome();
-    renderDiscover();
-    renderAbout();
     setRoute(routeFromLocation(), { replace: true });
   } catch (error) {
     document.body.innerHTML = `<main class="app-shell">${errorState("Discovery data could not load", error.message, "Refresh the page or check that dashboard/data/discovery_homepage.json exists.")}</main>`;
@@ -130,11 +152,23 @@ function wireNavigation() {
   window.addEventListener("popstate", () => setRoute(routeFromLocation(), { replace: true }));
   window.addEventListener("hashchange", () => setRoute(routeFromLocation(), { replace: true }));
   document.addEventListener("keydown", (event) => {
+    const activeDialog = activeDiscoverDialog();
+    if (!activeDialog) return;
     if (event.key === "Escape") {
-      closeModal();
+      event.preventDefault();
+      dismissDiscoverDialog();
+    } else if (event.key === "Tab") {
+      const buttons = [...activeDialog.querySelectorAll('button:not(:disabled), a[href]')];
+      const first = buttons[0];
+      const last = buttons.at(-1);
+      if (!activeDialog.contains(document.activeElement) ||
+          document.activeElement === (event.shiftKey ? first : last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first)?.focus();
+      }
     }
   });
-  scrim.addEventListener("click", closeModal);
+  scrim.addEventListener("click", dismissDiscoverDialog);
 }
 
 function renderLoadingShell() {
@@ -161,23 +195,110 @@ function renderLoadingShell() {
 }
 
 function renderHome() {
-  const h = state.homepage;
-  const spotlight = h.homepage_hero || spotlightFromFirstCard(h.awards_watch?.[0] || h.screening_room[0]);
-  const festivalItems = state.discover?.views?.festivals?.all_items || [];
+  state.disposeEditorialHome?.();
+  state.disposeFestivalCircuit?.();
+  state.homeReveals?.disconnect();
+  const spotlight = state.recommendations?.categories.highlights?.[0];
+  const findFilm = state.findFilm;
   home.innerHTML = `
-    ${renderLastUpdatedIndicator(h.metadata?.last_updated)}
-    ${nowInFocus(spotlight)}
-    ${newNotableSection(dedupeItems(h.new_notable || h.screening_room, [filmPublicId({ tile: spotlight })]))}
-    ${comingSoonSection(dedupeItems(h.opening_soon, [filmPublicId({ tile: spotlight })]))}
-    ${festivalRadarSection(festivalItems, h.latest_signals || [])}
-    ${awardsBriefingSection(h.awards_watch || [])}
-    ${changesSection(h.latest_signals || [])}
+    <div id="editorialDiscover"></div>
+    ${state.festivalCircuit ? '<div id="festival-circuit"></div>' : ""}
+    ${findFilm ? '<div id="find-a-film"></div>' : ""}
+    <section id="editorial-collections" aria-labelledby="discover-collections-heading">
+      <h2 class="discover-collections-heading" id="discover-collections-heading">Collections</h2>
+      <div class="discover-collection-feature"></div>
+    </section>
   `;
+  state.disposeEditorialHome = state.editorialView.mountDiscover(home.querySelector("#editorialDiscover"), state.editorial, {
+    initialCategory: state.exploreCategory,
+    onCategory: (key, hash) => {
+      state.exploreCategory = key;
+      const url = new URL(location.href);
+      url.searchParams.set("explore", key);
+      if (hash) url.hash = hash;
+      history.replaceState(history.state, "", url);
+    },
+    watchlist: state.watchlist,
+    recommendations: state.recommendations,
+  });
+  renderFeaturedCollection(home.querySelector("#editorial-collections"), state.featuredCollection);
+  if (findFilm) {
+    const [module, pilot] = findFilm;
+    const target = home.querySelector("#find-a-film");
+    module.mountFindFilm(target, pilot);
+    if (location.hash === "#find-a-film" && !new URLSearchParams(location.search).has("sr_return")) {
+      requestAnimationFrame(() => target.scrollIntoView());
+    }
+  }
+  if (state.festivalCircuit) {
+    const [module, circuit] = state.festivalCircuit;
+    const target = home.querySelector("#festival-circuit");
+    state.disposeFestivalCircuit = module.mountCircuit(target, circuit);
+    if (location.hash === "#festival-circuit" && !new URLSearchParams(location.search).has("sr_return")) {
+      requestAnimationFrame(() => target.scrollIntoView());
+    }
+  }
+  if (location.hash === "#discover-spotlight" && !new URLSearchParams(location.search).has("sr_return")) {
+    requestAnimationFrame(() => home.querySelector("#discover-spotlight")?.scrollIntoView());
+  }
+  revealHomeSections();
   wireContent(home);
-  track("spotlight_viewed", { profile_id: filmPublicId({ tile: spotlight }), tmdb_id: spotlight.tmdb_id, title: spotlight.title });
+  if (spotlight) track("spotlight_viewed", {
+    profile_id: spotlight.legacyId || decodeURIComponent(spotlight.href.split("/").at(-1)),
+    title: spotlight.title,
+  });
   home.querySelectorAll("[data-collection]").forEach((section) => {
     track("collection_viewed", { collection: section.dataset.collection });
   });
+}
+
+function revealHomeSections() {
+  state.revealedHomeSections ??= new Set();
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  state.homeReveals = new IntersectionObserver((entries, observer) => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      state.revealedHomeSections.add(target.id);
+      if (motion.matches || home.querySelector(".discover-section-enter")) continue;
+      target.classList.add("discover-section-enter");
+      const finish = (event) => {
+        if (event.target !== target) return;
+        target.classList.remove("discover-section-enter");
+        target.removeEventListener("animationend", finish);
+        target.removeEventListener("animationcancel", finish);
+      };
+      target.addEventListener("animationend", finish);
+      target.addEventListener("animationcancel", finish);
+    }
+  }, { threshold: .12 });
+  for (const section of home.querySelectorAll("#discover-spotlight, #festival-circuit, #find-a-film, #editorial-collections")) {
+    if (!state.revealedHomeSections.has(section.id)) state.homeReveals.observe(section);
+  }
+}
+
+async function renderFeaturedCollection(target, prefetchedItem) {
+  try {
+    const item = prefetchedItem === undefined ? await loadJson("/screening-room/collections/featured.json") : prefetchedItem;
+    if (!target.isConnected) return;
+    target.querySelector(".discover-collection-feature").innerHTML = item ? `
+      <section class="featured-collection" aria-labelledby="featuredCollectionTitle">
+        ${item.image ? `<img class="featured-collection-still" src="${escapeHtml(item.image)}"
+          alt="" width="1280" height="720" loading="lazy" style="object-position:${escapeHtml(item.position)}">` : ""}
+        <div class="featured-collection-copy">
+          <h3 id="featuredCollectionTitle">${escapeHtml(item.title)}</h3>
+          <p>${escapeHtml(item.description)}</p>
+          <div class="featured-collection-actions">
+            <a href="${escapeHtml(item.href)}">View collection</a>
+            <a href="/screening-room/collections">All collections</a>
+          </div>
+        </div>
+      </section>` : '<p class="featured-collection-archive"><a href="/screening-room/collections">Browse editorial collections</a></p>';
+  } catch {
+    // Keep the archive discoverable if the featured selection is unavailable.
+    if (target.isConnected) target.querySelector(".discover-collection-feature").innerHTML = '<p class="featured-collection-archive"><a href="/screening-room/collections">Browse editorial collections</a></p>';
+  }
+  if (target.isConnected && window.location.hash === "#editorial-collections") target.scrollIntoView();
 }
 
 function routeHeading(title, subtitle = "", id = "routeHeading") {
@@ -189,160 +310,11 @@ function routeHeading(title, subtitle = "", id = "routeHeading") {
   `;
 }
 
-function renderLastUpdatedIndicator(value) {
-  const formatted = formatLastUpdatedDate(value);
-  return formatted ? `<p class="last-updated">Last updated ${escapeHtml(formatted)}</p>` : "";
-}
-
 function formatLastUpdatedDate(value) {
   if (!value || typeof value !== "string") return "";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "";
   return new Intl.DateTimeFormat(undefined, { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }).format(date);
-}
-
-function nowInFocus(spotlight) {
-  const backdrop = heroBackdrop(spotlight);
-  const item = findItem(filmPublicId({ tile: spotlight }));
-  const awardsMeta = awardsMetaForSpotlight(spotlight, item);
-  return `
-    <article class="now-focus" data-spotlight-id="${escapeHtml(filmPublicId({ tile: spotlight }))}">
-      <div class="now-focus-copy">
-        <p class="eyebrow">Now in Focus</p>
-        <h2>${escapeHtml(spotlight.title || "Now in Focus")}</h2>
-        <p class="focus-hook">${escapeHtml(spotlightLead(spotlight, item))}</p>
-        ${awardsMeta.status ? awardsMarker(awardsMeta, "hero") : ""}
-        ${spotlight.release_display ? `<p class="focus-release">${escapeHtml(spotlight.release_display)}</p>` : ""}
-        <button class="spotlight-action" type="button" data-signal="${escapeHtml(filmPublicId({ tile: spotlight }))}">View Film <span aria-hidden="true">→</span></button>
-      </div>
-      <div class="now-focus-image">
-        ${backdrop ? `<img src="${escapeHtml(backdrop)}" alt="${escapeHtml(spotlight.title || "Featured film")}">` : `<div class="now-focus-placeholder">${escapeHtml(spotlight.title || "Featured film")}</div>`}
-      </div>
-    </article>
-  `;
-}
-
-function heroBackdrop(spotlight) {
-  return spotlight.backdrop_url || spotlight.backdropUrl || spotlight.hero_image || spotlight.heroImage || spotlight.landscape_image || spotlight.landscapeImage || spotlight.still_image || spotlight.stillImage || "";
-}
-
-function spotlightLead(spotlight, item) {
-  return editorialAwardsExplanation(item || { tile: spotlight, detail: spotlight }, {
-    fallback: spotlight.attention_hook,
-    status: spotlight.awards_status,
-    rank: spotlight.best_picture_rank,
-  });
-}
-
-function newNotableSection(items) {
-  const clean = dedupeItems(items, []);
-  if (!clean.length) return "";
-  return `
-    <section class="home-section new-notable-section" data-collection="new-notable" aria-labelledby="newNotableTitle">
-      ${sectionHeader("New & Notable", "Discovery picks from the full Film Discovery Universe.", "", "newNotableTitle")}
-      <div class="poster-grid supporting compact-home-grid">
-        ${clean.slice(0, 8).map((item) => card(item, "single-label")).join("")}
-      </div>
-    </section>
-  `;
-}
-
-function sectionHeader(title, subtitle, action = "", id = "") {
-  return `
-    <div class="section-head editorial-head">
-      <div>
-        <h2${id ? ` id="${escapeHtml(id)}"` : ""}>${escapeHtml(title)}</h2>
-        ${subtitle ? `<p>${escapeHtml(subtitle)}</p>` : ""}
-      </div>
-      ${action}
-    </div>
-  `;
-}
-
-function comingSoonSection(items) {
-  const clean = dedupeItems(items, []);
-  if (!clean.length) return "";
-  return `
-    <section class="home-section coming-soon-section" data-collection="coming-soon" aria-labelledby="comingSoonTitle">
-      ${sectionHeader("Coming Soon", "Release-timing watch for films entering the conversation.", "", "comingSoonTitle")}
-      <div class="release-rail" tabindex="0" aria-label="Coming soon films">
-        ${clean.map(releaseCard).join("")}
-      </div>
-    </section>
-  `;
-}
-
-function releaseCard(item) {
-  const label = chooseComingSoonLabel(item);
-  return `
-    <button class="release-card" type="button" data-id="${escapeHtml(filmPublicId(item))}" aria-label="Open ${escapeHtml(item.tile.title)}">
-      <span class="release-poster-wrap">
-        ${item.tile.poster_url ? `<img class="release-poster" src="${escapeHtml(item.tile.poster_url)}" alt="${escapeHtml(item.tile.poster_alt)}">` : `<span class="release-placeholder">${escapeHtml(item.tile.title)}</span>`}
-      </span>
-      <span class="release-title">${escapeHtml(item.tile.title)}</span>
-      <span class="release-date">${escapeHtml(compactReleaseDisplay(item.tile.release_display))}</span>
-      ${label ? `<span class="release-caption">${escapeHtml(label)}</span>` : ""}
-    </button>
-  `;
-}
-
-function festivalRadarSection(items, signals) {
-  const clean = dedupeItems(items, []);
-  const preview = clean.slice(0, 10);
-  const action = `<button class="section-action" type="button" data-explore="festivals">View all${clean.length ? ` ${clean.length}` : ""}</button>`;
-  return `
-    <section class="home-section festival-bulletin" data-collection="festival-radar" aria-labelledby="festivalRadarTitle">
-      ${sectionHeader("Festival Radar", "Verified festival signals worth tracking.", action, "festivalRadarTitle")}
-      ${preview.length ? `<div class="festival-list">${preview.map((item) => festivalItem(item, signals)).join("")}</div>` : emptyState("No verified festival signals yet.", "Festival updates will appear here after they are supported by the current dataset.")}
-    </section>
-  `;
-}
-
-function festivalItem(item, signals) {
-  const id = filmPublicId(item);
-  const signal = signals.find((entry) => filmPublicId({ tile: entry }) === id && /festival|selected|opening-night|premiere|nyff/i.test(entry.signal || ""));
-  const note = normalizeSignalCopy(signal?.signal || item.detail.whats_changed || item.detail.festival_display_status || "");
-  const context = festivalContextLabel(note, item);
-  return `
-    <button class="festival-item" type="button" data-id="${escapeHtml(filmPublicId(item))}" aria-label="Open ${escapeHtml(item.tile.title)}">
-      ${item.tile.poster_url ? `<img src="${escapeHtml(item.tile.poster_url)}" alt="${escapeHtml(item.tile.poster_alt)}">` : `<span class="festival-thumb-placeholder">${escapeHtml(item.tile.title)}</span>`}
-      <span>
-        <small>${escapeHtml(context)}</small>
-        <strong>${escapeHtml(item.tile.title)}</strong>
-        <em>${escapeHtml(note || "Verified festival information is available in the current dataset.")}</em>
-      </span>
-    </button>
-  `;
-}
-
-function awardsBriefingSection(items) {
-  const clean = dedupeItems(items, []);
-  if (!clean.length) return "";
-  const action = `<button class="section-action" type="button" data-route="awards">View the full race <span aria-hidden="true">→</span></button>`;
-  return `
-    <section class="home-section awards-briefing" data-collection="awards-intelligence" aria-labelledby="awardsIntelligenceTitle">
-      ${sectionHeader("Awards Watch", "Stabilized early-season outlook from Awards Intelligence.", action, "awardsIntelligenceTitle")}
-      <div class="awards-brief-grid">
-        ${clean.slice(0, 8).map(awardsBriefCard).join("")}
-      </div>
-      <button class="awards-mobile-link" type="button" data-route="awards">View the full race <span aria-hidden="true">→</span></button>
-    </section>
-  `;
-}
-
-function awardsBriefCard(item) {
-  const ai = awardsIntelligenceForItem(item);
-  const explanation = homepageAwardsExplanation(item);
-  return `
-    <button class="awards-brief-card" type="button" data-id="${escapeHtml(filmPublicId(item))}" aria-label="Open ${escapeHtml(item.tile.title)}">
-      ${item.tile.poster_url ? `<img src="${escapeHtml(item.tile.poster_url)}" alt="${escapeHtml(item.tile.poster_alt)}">` : `<span class="awards-thumb-placeholder">${escapeHtml(item.tile.title)}</span>`}
-      <span>
-        ${awardsMarker(ai, "brief")}
-        <strong>${escapeHtml(item.tile.title)}</strong>
-        ${explanation ? `<em>${escapeHtml(explanation)}</em>` : ""}
-      </span>
-    </button>
-  `;
 }
 
 function renderAwardsIntelligence() {
@@ -487,44 +459,26 @@ function awardsHowToRead(stage) {
   `;
 }
 
-function changesSection(signals) {
-  const meaningful = signals.filter(isMeaningfulHomepageSignal).slice(0, 6);
-  if (!meaningful.length) return "";
-  const grouped = meaningful.reduce((groups, signal) => {
-    const date = signal.date || "Recent";
-    if (!groups[date]) groups[date] = [];
-    groups[date].push(signal);
-    return groups;
-  }, {});
-  return `
-    <section class="home-section what-changed" aria-labelledby="whatChangedTitle">
-      ${sectionHeader("What Changed", "Recent meaningful movement across tracked films.", "", "whatChangedTitle")}
-      <div class="dispatch-list">
-        ${Object.entries(grouped).map(([date, entries]) => `
-          <section class="dispatch-group" aria-label="${escapeHtml(formatDateline(date))}">
-            <p class="dispatch-date">${escapeHtml(formatDateline(date))}</p>
-            ${entries.map((signal) => `
-              <article class="dispatch-entry">
-                <p><strong>${escapeHtml(signal.title)}</strong> ${escapeHtml(normalizeSignalCopy(signal.signal))} <button class="dispatch-link" type="button" data-signal="${escapeHtml(filmPublicId({ tile: signal }))}">View Film <span aria-hidden="true">→</span></button></p>
-              </article>
-            `).join("")}
-          </section>
-        `).join("")}
-      </div>
-    </section>
-  `;
-}
-
 function renderDiscover() {
   const items = filteredItems();
   const shown = items.slice(0, state.visible);
-  const title = SCREENING_ROOM_NAV.discover.label;
   const filterOptions = discoverFilterOptions();
+  const categories = [
+    { key: "all", label: "All Films" },
+    ...state.editorialCategories,
+    ...state.discover.top_categories.filter(({ key }) => ["big_releases", "buzz"].includes(key)),
+  ];
+  const selected = categories.find(({ key }) => key === state.view);
   discover.innerHTML = `
-    ${routeHeading(title, "Browse films by editorial category and release timing.", "discoverRouteHeading")}
+    ${routeHeading("Film Library", "", "discoverRouteHeading")}
     <div class="filter-bar">
+      <form class="discover-library-search" id="librarySearch">
+        <label for="libraryQuery">Search the film library</label>
+        <div><input id="libraryQuery" type="search" name="q" value="${escapeHtml(state.query)}" placeholder="Title, director, cast">
+        <button class="chip" type="submit">Search</button></div>
+      </form>
       <div class="category-tabs">
-        ${state.discover.top_categories.map((category) => `<button class="tab ${category.key === state.view ? "active" : ""}" type="button" data-view="${category.key}">${escapeHtml(category.label)}</button>`).join("")}
+        ${categories.map(({ key, label }) => `<button class="tab ${key === state.view ? "active" : ""}" type="button" data-view="${key}" aria-pressed="${key === state.view}">${escapeHtml(label)}</button>`).join("")}
       </div>
       <div class="filter-row">
         ${filterSelect("timingFilter", "Release Timing", state.timing, filterOptions.releaseTiming)}
@@ -536,16 +490,22 @@ function renderDiscover() {
       </div>
     </div>
     <div class="section-head"><span class="muted">Showing ${shown.length} of ${items.length}</span></div>
-    ${shown.length ? `<div class="poster-grid supporting">${shown.map((item) => card(item, "discover-card")).join("")}</div>` : emptyState("No films match this filter yet.", "Try a broader category, clear the search box, or switch release timing.")}
+    ${shown.length ? `<div class="poster-grid supporting">${shown.map((item) => card(item, "discover-card")).join("")}</div>` : emptyState("No films match this filter yet.", selected?.gap || "Try a broader category, clear the search box, or switch release timing.")}
     ${shown.length < items.length ? `<button class="chip load-more" type="button" id="loadMore">Load More</button>` : ""}
   `;
   wireContent(discover);
-  document.querySelectorAll("[data-view]").forEach((button) => {
+  discover.querySelectorAll("[data-view]").forEach((button) => {
     button.addEventListener("click", () => {
       state.view = button.dataset.view;
       state.visible = 30;
-      renderDiscover();
+      updateLibrary({ focus: `[data-view="${state.view}"]` });
     });
+  });
+  document.getElementById("librarySearch").addEventListener("submit", (event) => {
+    event.preventDefault();
+    state.query = new FormData(event.currentTarget).get("q").trim();
+    state.visible = 30;
+    updateLibrary({ focus: "#libraryQuery" });
   });
   wireFilterSelect("timingFilter", "timing");
   wireFilterSelect("genreFilter", "genre");
@@ -579,7 +539,7 @@ function wireFilterSelect(id, key) {
   document.getElementById(id)?.addEventListener("change", (event) => {
     state[key] = event.target.value;
     state.visible = 30;
-    renderDiscover();
+    updateLibrary({ focus: `#${id}` });
   });
 }
 
@@ -630,7 +590,10 @@ function renderAbout() {
 }
 
 function filteredItems() {
-  let items = state.discover.views[state.view].all_items;
+  const curated = state.editorial.collections[state.view];
+  let items = ["all", "festivals", "big_releases", "buzz"].includes(state.view)
+    ? state.discover.views[state.view].all_items
+    : (curated || []).map(({ item }) => item);
   if (state.timing) items = items.filter((item) => item.tile.release_timing.release_timing_key === state.timing);
   if (state.genre) items = items.filter((item) => itemGenres(item).includes(state.genre));
   if (state.festival) items = items.filter((item) => itemFestivalNames(item).includes(state.festival));
@@ -894,15 +857,16 @@ function chooseContextualLabel(labels, sectionPriority = []) {
 
 function wireContent(root) {
   root.querySelectorAll(".poster-card, .release-card, .festival-item, .awards-brief-card, .awards-race-row, .awards-quiet-row").forEach((element) => {
+    const profileContext = element.classList.contains("festival-item") ? "festival" : "";
     element.addEventListener("click", () => {
       track("homepage_card_click", { profile_id: element.dataset.id, route: state.route });
       track("film_opened", { profile_id: element.dataset.id, route: state.route });
-      openDetail(findItem(element.dataset.id));
+      openDetail(findItem(element.dataset.id), profileContext);
     });
     element.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        openDetail(findItem(element.dataset.id));
+        openDetail(findItem(element.dataset.id), profileContext);
       }
     });
   });
@@ -910,6 +874,7 @@ function wireContent(root) {
     button.addEventListener("click", () => {
       state.view = button.dataset.explore;
       setRoute("discover");
+      window.scrollTo(0, 0);
     });
   });
   root.querySelectorAll("[data-route]").forEach((button) => {
@@ -975,26 +940,15 @@ function dedupeItems(items, excludeIds) {
   return clean;
 }
 
-function spotlightFromFirstCard(item) {
-  if (!item) return {};
-  return {
-    tmdb_id: item.tile.tmdb_id,
-    profile_id: filmPublicId(item),
-    title: item.tile.title,
-    poster_url: item.tile.poster_url,
-    release_display: item.tile.release_display,
-    director: item.detail.director,
-    attention_hook: item.detail.why_watching,
-    signal_labels: contextualLabels(item),
-  };
-}
-
 function findItem(id) {
   return allItems().find((item) => filmPublicId(item) === id);
 }
 
-async function openDetail(item) {
+async function openDetail(item, profileContext) {
   if (!item) return;
+  const request = Symbol();
+  state.modalRequest = request;
+  state.modalOpener = document.activeElement;
   persistReturnContext();
   scrim.classList.remove("hidden");
   modal.classList.remove("hidden");
@@ -1010,16 +964,17 @@ async function openDetail(item) {
       </div>
     </div>
   `;
-  document.getElementById("closeModal").addEventListener("click", closeModal);
-  const profile = await loadModalProfile(item);
-  const timeline = await loadModalTimeline(item);
+  const close = document.getElementById("closeModal");
+  close.addEventListener("click", closeModal);
+  close.focus({ preventScroll: true });
+  const [profile, timeline] = await Promise.all([loadModalProfile(item), loadModalTimeline(item)]);
+  if (state.modalRequest !== request) return;
   const identity = profile?.film_identity || {};
   const detail = item.detail || {};
   const title = identity.title || detail.title;
   const releaseLine = identity.release_display || detail.release_display || detail.release_timing_label || "Release date unavailable";
   const director = profile?.talent?.director || detail.director || "";
-  modal.innerHTML = `
-    <button class="chip close" type="button" id="closeModal">Close</button>
+  modal.querySelector(".modal-grid").outerHTML = `
     <div class="modal-grid">
       ${identity.poster || detail.poster_url ? `<img class="poster-img-static" src="${escapeHtml(identity.poster || detail.poster_url)}" alt="${escapeHtml(title)} poster">` : ""}
       <div class="modal-intelligence">
@@ -1032,11 +987,10 @@ async function openDetail(item) {
         ${modalWatchProviderSnapshot(profile)}
         ${modalMediaSnapshot(profile, timeline)}
         <p class="modal-outlook">${escapeHtml(modalSynopsis(profile, detail))}</p>
-        ${detail.profile_url ? `<a class="chip" href="${escapeHtml(filmProfileUrl(detail.profile_url))}" data-film-profile-link>Open Film Intelligence</a>` : ""}
+        ${detail.profile_url ? `<a class="chip" href="${escapeHtml(filmProfileUrl(detail.profile_url, profileContext))}" data-film-profile-link data-sr-film>Open Film Intelligence</a>` : ""}
       </div>
     </div>
   `;
-  document.getElementById("closeModal").addEventListener("click", closeModal);
   modal.querySelectorAll("[data-film-profile-link]").forEach((link) => link.addEventListener("click", persistReturnContext));
   modal.querySelectorAll("[data-methodology-open]").forEach((button) => button.addEventListener("click", openMethodology));
   track("film_detail_opened", { profile_id: filmPublicId(item), tmdb_id: item.tile.tmdb_id, title });
@@ -1287,11 +1241,26 @@ function prereleaseBoxOfficeState(profile) {
 }
 
 function closeModal() {
+  state.modalRequest = null;
   scrim.classList.add("hidden");
   modal.classList.add("hidden");
+  state.modalOpener?.focus({ preventScroll: true });
+  state.modalOpener = null;
+}
+
+function activeDiscoverDialog() {
+  return document.querySelector("#methodologyPanel:not(.hidden)")
+    || (modal.classList.contains("hidden") ? null : modal);
+}
+
+function dismissDiscoverDialog() {
+  const active = activeDiscoverDialog();
+  if (active === modal) closeModal();
+  else if (active) closeMethodology();
 }
 
 function openMethodology() {
+  state.methodologyOpener = document.activeElement;
   scrim.classList.remove("hidden");
   const aboutPanel = ensureMethodologyPanel();
   aboutPanel.classList.remove("hidden");
@@ -1304,7 +1273,9 @@ function openMethodology() {
 
 function closeMethodology() {
   document.getElementById("methodologyPanel")?.classList.add("hidden");
-  scrim.classList.add("hidden");
+  if (modal.classList.contains("hidden")) scrim.classList.add("hidden");
+  state.methodologyOpener?.focus({ preventScroll: true });
+  state.methodologyOpener = null;
 }
 
 function ensureMethodologyPanel() {
@@ -1374,22 +1345,50 @@ function setRoute(route, options = {}) {
     renderAbout();
   }
   restoreReturnStateIfRequested();
+  state.filmContext.restoreFilmOrigin();
   window.dispatchEvent(new Event("screening-room:route"));
 }
 
 function routeFromLocation() {
   if (window.location.hash === "#festival-radar") {
-    state.view = "festivals";
+    readLibraryLocation("festivals");
     return "discover";
   }
   const target = Object.values(SCREENING_ROOM_NAV).find((item) => item.hash === window.location.hash);
   if (!target) return "home";
-  if (target.view) state.view = target.view;
+  if (target.view) readLibraryLocation(target.view);
   return target.route;
 }
 
 function discoverHashForView() {
-  return SCREENING_ROOM_NAV.discover.hash;
+  const params = new URLSearchParams();
+  for (const [param, key] of Object.entries(libraryParams)) {
+    const value = state[key];
+    if (value && !(key === "view" && value === "all") && !(key === "sort" && value === "Editorial")) {
+      params.set(param, value);
+    }
+  }
+  return `${window.location.pathname}${params.size ? `?${params}` : ""}#discover`;
+}
+
+const libraryParams = {
+  category: "view", q: "query", timing: "timing", genre: "genre",
+  festival: "festival", distributor: "distributor", profile: "awardsProfile", sort: "sort",
+};
+
+function readLibraryLocation(defaultView) {
+  const params = new URLSearchParams(window.location.search);
+  for (const [param, key] of Object.entries(libraryParams)) state[key] = params.get(param) || "";
+  if (!state.editorialCategories.some(({ key }) => key === state.view)
+      && !state.discover.top_categories.some(({ key }) => key === state.view)) state.view = defaultView;
+  if (!state.sort) state.sort = "Editorial";
+  state.visible = 30;
+}
+
+function updateLibrary({ focus }) {
+  history.replaceState({ route: "discover" }, "", discoverHashForView());
+  renderDiscover();
+  discover.querySelector(focus)?.focus();
 }
 
 function currentNavItem() {
@@ -1403,7 +1402,7 @@ function setHomeSeo() {
   if (!window.AwardsSeo) return;
   AwardsSeo.setMetadata({
     title: "The Screening Room",
-    description: "Films worth following.",
+    description: "Discover the latest films, festival selections, and releases.",
     url: window.location.href.split("#")[0],
   });
 }
@@ -1445,6 +1444,8 @@ function persistReturnContext() {
     hash: item.hash,
     url: `/screening-room/${item.hash || ""}`,
     timing: state.timing,
+    libraryFilters: Object.fromEntries(Object.values(libraryParams).map((key) => [key, state[key]])),
+    exploreCategory: state.exploreCategory,
     query: state.query,
     visible: state.visible,
     scrollY: Math.max(0, Math.round(window.scrollY || 0)),
@@ -1458,10 +1459,12 @@ function persistReturnContext() {
   return context;
 }
 
-function filmProfileUrl(profileUrl) {
+function filmProfileUrl(profileUrl, profileContext) {
   const context = persistReturnContext();
   const url = new URL(profileUrl, window.location.href);
-  url.searchParams.set("from", context.key);
+  url.searchParams.set("from", profileContext || context.key);
+  const back = state.filmContext.safeFilmOrigin(location.pathname + location.search + location.hash);
+  if (back) url.searchParams.set("back", back);
   return `${url.pathname.split("/").pop()}${url.search}${url.hash}`;
 }
 
@@ -1476,9 +1479,22 @@ function restoreReturnStateIfRequested() {
     state.visible = Math.max(30, Number(context.visible) || 30);
     const input = document.getElementById("globalSearch");
     if (input) input.value = state.query;
-    if (state.route === "discover") renderDiscover();
+    if (state.route === "discover") {
+      const filters = context.libraryFilters || {};
+      for (const key of Object.values(libraryParams)) {
+        if (typeof filters[key] === "string") state[key] = filters[key];
+      }
+      if (!state.editorialCategories.some(({ key }) => key === state.view)
+          && !state.discover.top_categories.some(({ key }) => key === state.view)) state.view = "all";
+      renderDiscover();
+    }
+    if (state.route === "home" && (context.exploreCategory === "highlights" ||
+        state.editorialCategories.some(({ key }) => key === context.exploreCategory))) {
+      state.exploreCategory = context.exploreCategory;
+      renderHome();
+    }
     window.requestAnimationFrame(() => window.scrollTo(0, Math.max(0, Number(context.scrollY) || 0)));
-    const clean = `${window.location.pathname}${window.location.hash}`;
+    const clean = state.route === "discover" ? discoverHashForView() : `${window.location.pathname}${window.location.hash}`;
     history.replaceState({ route: state.route, restored: true }, "", clean);
   } catch {
     // Invalid saved context should not block route rendering.
@@ -1487,20 +1503,6 @@ function restoreReturnStateIfRequested() {
 
 function emptyState(title, detail) {
   return `<div class="empty" role="status"><strong>${escapeHtml(title)}</strong><p>${escapeHtml(detail)}</p></div>`;
-}
-
-function formatDateline(value) {
-  if (!value || value === "Recent") return "Recent";
-  const date = new Date(`${value}T00:00:00Z`);
-  if (Number.isNaN(date.getTime())) return value;
-  return new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", timeZone: "UTC" }).format(date);
-}
-
-function compactReleaseDisplay(value) {
-  return String(value || "")
-    .replace(/^In theaters\s+/i, "")
-    .replace(/^Streaming\s+/i, "Streaming ")
-    .trim();
 }
 
 function awardsRaceItems() {
@@ -1514,15 +1516,6 @@ function awardsRank(item) {
   const ai = awardsIntelligenceForItem(item);
   const rank = Number(ai.best_picture_rank);
   return Number.isFinite(rank) ? rank : 999;
-}
-
-function awardsMetaForSpotlight(spotlight, item) {
-  const ai = awardsIntelligenceForItem(item) || {};
-  return {
-    best_picture_rank: ai.best_picture_rank || spotlight.best_picture_rank,
-    awards_status: ai.awards_status || spotlight.awards_status,
-    status: ai.awards_status || spotlight.awards_status || "",
-  };
 }
 
 function awardsMarker(source, variant = "") {
@@ -1600,25 +1593,6 @@ function movementMarker(ai) {
 
 function slugify(value) {
   return String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-}
-
-function homepageAwardsExplanation(item) {
-  return editorialAwardsExplanation(item);
-}
-
-function festivalContextLabel(note, item) {
-  if (/nyff/i.test(note)) return "NYFF 2026";
-  const circuit = Array.isArray(item.detail.festival_circuit) ? item.detail.festival_circuit.find(Boolean) : "";
-  if (circuit) return circuit;
-  if (item.detail.festival_status) return item.detail.festival_status;
-  return "Festival Signal";
-}
-
-function isMeaningfulHomepageSignal(signal) {
-  const text = String(signal.signal || "");
-  if (!text || /record refreshed|refreshed/i.test(text)) return false;
-  if (/tmdb audience ratings are now available/i.test(text)) return false;
-  return true;
 }
 
 function normalizeSignalCopy(value) {

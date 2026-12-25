@@ -1,0 +1,38 @@
+{
+  "limitedFestivals": ["sundance", "berlinale", "nyff", "tiff"],
+  "shells": {
+    "sundance:2027": {
+      "state": "partial",
+      "announcementDate": "2026-12-09",
+      "note": "Sundance is moving to Boulder for this edition. The programme has been announced in waves. Check the festival’s guide for the latest additions and access details.",
+      "programme": "https://festival.sundance.org/program/",
+      "tickets": "https://festival.sundance.org/tickets/",
+      "milestones": [
+        {"id":"sundance-tickets","date":"2027-01-08","label":"Public single-film tickets open","source":{"url":"https://www.sundance.org/blogs/2027-sundance-film-festival-event-celebrating-sundance-institute-the-boulder-debut-to-honor-jesse-eisenberg-gina-prince-bythewood-beth-de-areaujo-and-dawn-porter/"}},
+        {"id":"sundance-online","date":"2027-01-28","label":"Select public online screenings begin in the U.S.","source":{"url":"https://www.sundance.org/blogs/what-to-know-about-the-2027-sundance-film-festival/"}}
+      ]
+    },
+    "berlinale:2027": {
+      "state": "partial",
+      "announcementDate": "2026-12-10",
+      "note": "Only the first programme announcements are available. Check the official guide as Berlinale publishes more sections and screenings.",
+      "programme": "https://www.berlinale.de/en/programme/berlinale-programme.html",
+      "tickets": "https://www.berlinale.de/en/programme/ticket-info.html",
+      "milestones": [
+        {"id":"berlin-programme","date":"2027-01-20","label":"Programme press conference","source":{"url":"https://www.berlinale.de/en/dates.html"}},
+        {"id":"berlin-schedule","date":"2027-02-02","label":"Screening times and venues published","source":{"url":"https://www.berlinale.de/en/dates.html"}},
+        {"id":"berlin-tickets","date":"2027-02-08","label":"Advance ticket sales","source":{"url":"https://www.berlinale.de/en/dates.html"}}
+      ]
+    },
+    "nyff:2026": {
+      "state": "announced",
+      "note": "The festival’s official archive has the programme for this edition.",
+      "programme": "https://www.filmlinc.org/nyff/nyff64-lineup/"
+    },
+    "tiff:2026": {
+      "state": "unknown",
+      "note": "Screening Room has not verified programme coverage for this edition. Visit TIFF for festival and programme information.",
+      "programme": "https://www.tiff.net/films"
+    }
+  }
+}

@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>The Screening Room</title>
-    <meta name="description" content="Films worth following.">
+    <meta name="description" content="Discover the latest films, festival selections, and releases.">
     <meta property="og:title" content="The Screening Room">
-    <meta property="og:description" content="Films worth following.">
+    <meta property="og:description" content="Discover the latest films, festival selections, and releases.">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary">
     <base href="/screening-room/">
@@ -14,26 +14,25 @@
     <link rel="icon" href="awards-intelligence.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800;900&amp;family=Newsreader:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="discovery.css">
     <link rel="stylesheet" href="/awards-intelligence/screening-room-nav.css">
+    <link rel="stylesheet" href="discover-editorial.css">
+    <link rel="stylesheet" href="discover-collections.css">
+    <link rel="stylesheet" href="find-a-film.css">
+    <link rel="stylesheet" href="festival-circuit.css">
     <script defer src="/awards-intelligence/screening-room-nav.js"></script>
   </head>
-  <body>
-    <header class="site-header">
-      <div class="brand-stack">
-        <a class="portfolio-home-link" href="/">Return Home</a>
-        <a class="wordmark" href="/screening-room/" data-route="home">
-          <span class="brand-name">The Screening Room</span>
-          <span class="brand-subtitle">Films worth following.</span>
-        </a>
-      </div>
-      <nav class="primary-nav" aria-label="Primary navigation">
-        <button class="nav-link active" type="button" data-route="home">Spotlight</button>
-        <button class="nav-link" type="button" data-route="discover" data-nav-view="all">Discover</button>
-        <button class="nav-link" type="button" data-route="awards">Awards Intelligence</button>
-        <button class="nav-link" type="button" data-route="about">About</button>
+  <body class="sr-discover-frame">
+    <header class="sr-product-header sr-editorial-header" data-screening-room-header>
+      <a class="sr-brand" href="/screening-room/" aria-label="The Screening Room">
+        <span>THE</span><span>SCREENING</span><span>ROOM</span>
+      </a>
+      <nav aria-label="Screening Room">
+        <a href="/screening-room/#awards-intelligence" data-route="awards">Awards Intelligence</a>
+        <a href="/screening-room/" data-route="home">Discover</a>
       </nav>
+      <a class="sr-portfolio" href="/">Amy Wilson</a>
       <label class="quick-search sr-only-search" aria-hidden="true">
         <span>Search</span>
         <input id="globalSearch" aria-label="Search films" placeholder="Title, director, cast" tabindex="-1">
@@ -56,6 +55,7 @@
       <nav aria-label="Footer navigation">
         <a href="/screening-room/#about">About</a>
         <a href="/screening-room/#about">Methodology</a>
+        <a href="/screening-room/credits.html">Credits</a>
         <a href="/projects">Portfolio</a>
       </nav>
     </footer>

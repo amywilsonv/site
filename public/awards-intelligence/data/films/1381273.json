@@ -5,8 +5,7 @@
     "attention_reasons": [
       "Most Anticipated",
       "Major Filmmaker",
-      "Awards Watch",
-      "Festival Signal"
+      "Awards Watch"
     ],
     "attention_score": 40.8,
     "attention_version": "phase7e_attention_v1",
@@ -20,11 +19,7 @@
         "source": "cast_interest",
         "status": "verified"
       },
-      {
-        "evidence": "Festival signal in current data",
-        "source": "festival_attention",
-        "status": "verified"
-      },
+      {},
       {
         "evidence": "Prestige distributor: Neon",
         "source": "prestige_distributor",
@@ -130,7 +125,7 @@
     "awards_tier": "Strong Contender",
     "comparable_nominees": [],
     "confidence": "High",
-    "current_awards_profile": "Festival Watch",
+    "current_awards_profile": "",
     "explanation": "high awards relevance with multiple independent evidence families",
     "predicted_categories": [
       "Director",
@@ -156,8 +151,8 @@
     "source_artifact": "academy_nominee_website_card_handoff_v1.json",
     "why_it_ranks": [
       {
-        "code": "SELECTED_AT_NYFF",
-        "text": "Selected at NYFF."
+        "code": "",
+        "text": ""
       },
       {
         "code": "FALL_AWARDS_WINDOW_RELEASE",
@@ -194,59 +189,17 @@
   "editorial": {
     "discovery_reason": "Awards Contender - Credible current awards evidence across independent signals.",
     "editorial_category": "Awards Contender",
-    "editorial_summary": "Paper Tiger is verified as the NYFF64 Opening Night film, with James Gray directing and NEON attached for release. Its current awards profile is Festival Watch pending NYFF reception and campaign signals.",
+    "editorial_summary": "",
     "importance_tier": "Watchlist",
     "primary_story": "awards profile: Festival Watch; major-category path; verified festival positioning with major-category path; prestige distributor plus talent/path evidence",
     "story_strength": "Strong",
-    "why_it_matters": "James Gray\u2019s Paper Tiger is a verified NYFF64 Opening Night selection, making it an early festival and awards-season signal to monitor as release and reception develop."
+    "why_it_matters": ""
   },
   "festival": {
     "awards_received": [],
-    "display_status": "Official Selection",
-    "festival_history": [
-      {
-        "award": "",
-        "confidence": "High",
-        "edition_year": "2026",
-        "festival_id": "new_york_film_festival",
-        "festival_name": "New York Film Festival",
-        "last_updated": "2026-07-18",
-        "nomination": "",
-        "premiere_type": "Premiere",
-        "screening_date": "",
-        "section": "Opening Night",
-        "selection_status": "Selected",
-        "signal": "Selected as the opening-night film of NYFF 2026.",
-        "source": "Structured Awards Intelligence record: New York Film Festival",
-        "source_type": "structured_festival_fields",
-        "verified": true
-      },
-      {
-        "festival_name": "Cannes",
-        "festival_year": 2026,
-        "last_updated": "2026-08-16T00:00:00Z",
-        "section": "In Competition",
-        "signal": "Official festival lineup source.",
-        "source_url": "https://www.festival-cannes.com/en/press/press-releases/the-films-of-the-official-selection-2026/"
-      },
-      {
-        "festival_name": "NYFF",
-        "festival_year": 2026,
-        "last_updated": "2026-08-16T00:00:00Z",
-        "section": "Main Slate",
-        "signal": "Festival selection recovered from authoritative secondary reproduction after official detail page access was blocked.",
-        "source_url": "https://en.wikipedia.org/wiki/2026_New_York_Film_Festival"
-      },
-      {
-        "festival_name": "New York Film Festival",
-        "festival_year": 2026,
-        "last_updated": "2026-07-18",
-        "section": "Opening Night",
-        "signal": "Selected as the opening-night film of NYFF 2026.",
-        "source_url": ""
-      }
-    ],
-    "festival_status": "Official Selection",
+    "display_status": "",
+    "festival_history": [],
+    "festival_status": "",
     "premiere_type": ""
   },
   "film_identity": {
@@ -271,7 +224,6 @@
     "release_date": "2026-11-13",
     "release_display": "In theaters Nov. 13",
     "runtime": 115,
-    "synopsis": "Two brothers become entangled in a scheme that turns out to be too good to be true. As they try to navigate their way through the dangerous world of the Russian mafia, family bonds begin to fray with life-altering consequences.",
     "title": "Paper Tiger",
     "tmdb_id": "1381273"
   },
@@ -288,8 +240,8 @@
         "legacy_dashboard_credited_talent_count": 9,
         "legacy_dashboard_director_profile_present": true,
         "legacy_dashboard_festival_award_count": 0,
-        "legacy_dashboard_festival_selection_count": 1,
-        "legacy_dashboard_festival_status": "Official Selection",
+        "legacy_dashboard_festival_selection_count": 0,
+        "legacy_dashboard_festival_status": "",
         "legacy_dashboard_precursor_award_count": 0,
         "legacy_dashboard_principal_cast_count": 8,
         "streaming_available_us": false,
@@ -489,7 +441,7 @@
     "families": {
       "audience_momentum": 0.047,
       "awards_relevance": 2.4,
-      "festival_awards": 0.88,
+      "festival_awards": [],
       "talent_profile": 3.325
     },
     "generated_at": "2026-07-29T21:38:25Z",
@@ -561,10 +513,10 @@
       "timestamp": "2026-11-13",
       "title": "Release scheduled"
     },
-    "latest_intelligence": "Paper Tiger is verified as the NYFF64 Opening Night film, with James Gray directing and NEON attached for release. Its current awards profile is Festival Watch pending NYFF reception and campaign signals.",
+    "latest_intelligence": "",
     "momentum": 28.6,
     "narrative_importance": 46.7,
-    "next_signal": "Monitor NYFF reception, reviews, and any official release-campaign updates.",
+    "next_signal": "",
     "recent_activity": [
       {
         "confidence": "Inferred",
@@ -625,7 +577,7 @@
       "Prestige Distributor",
       "Awards-Season Release"
     ],
-    "whats_changed": "Selected as the opening-night film of NYFF 2026."
+    "whats_changed": ""
   },
   "talent": {
     "director": "James Gray",
@@ -720,48 +672,6 @@
         "summary": "Paper Tiger is tracked in the Film Intelligence profile set.",
         "timestamp": "2026-07-29T21:38:25Z",
         "title": "Added to Awards Intelligence"
-      },
-      {
-        "confidence": "Verified",
-        "event_id": "1381273-9a6fb3b6e3c8",
-        "event_type": "Festival Selection",
-        "film_id": "1381273",
-        "importance": "High",
-        "metadata": {
-          "next_signal": "Monitor NYFF reception, reviews, and any official release-campaign updates."
-        },
-        "source_type": "refresh_log",
-        "summary": "Selected as the opening-night film of NYFF 2026.",
-        "timestamp": "2026-07-20",
-        "title": "Selected as the opening-night film of NYFF 2026"
-      },
-      {
-        "confidence": "Verified",
-        "event_id": "1381273-c9ff7cb1d3fc",
-        "event_type": "Festival Selection",
-        "film_id": "1381273",
-        "importance": "High",
-        "metadata": {
-          "award": "",
-          "confidence": "High",
-          "edition_year": "2026",
-          "festival_id": "new_york_film_festival",
-          "festival_name": "New York Film Festival",
-          "last_updated": "2026-07-18",
-          "nomination": "",
-          "premiere_type": "Premiere",
-          "screening_date": "",
-          "section": "Opening Night",
-          "selection_status": "Selected",
-          "signal": "Selected as the opening-night film of NYFF 2026.",
-          "source": "Structured Awards Intelligence record: New York Film Festival",
-          "source_type": "structured_festival_fields",
-          "verified": true
-        },
-        "source_type": "festival_metadata",
-        "summary": "Selected as the opening-night film of NYFF 2026.",
-        "timestamp": "2026-07-18",
-        "title": "Selected for New York Film Festival"
       }
     ],
     "latest_event": {

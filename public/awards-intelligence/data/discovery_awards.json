@@ -8,8 +8,7 @@
           "attention_reasons": [
             "Most Anticipated",
             "Major Filmmaker",
-            "Awards Watch",
-            "Festival Signal"
+            "Awards Watch"
           ],
           "attention_score": 40.8,
           "attention_version": "phase7e_attention_v1",
@@ -23,11 +22,7 @@
               "source": "cast_interest",
               "status": "verified"
             },
-            {
-              "evidence": "Festival signal in current data",
-              "source": "festival_attention",
-              "status": "verified"
-            },
+            {},
             {
               "evidence": "Prestige distributor: Neon",
               "source": "prestige_distributor",
@@ -146,7 +141,7 @@
           "Acting",
           "Original Screenplay"
         ],
-        "awards_profile": "Festival Watch",
+        "awards_profile": "",
         "awards_tier": "Strong Contender",
         "backdrop_url": "https://image.tmdb.org/t/p/original/7MdKguHQw1n5Mfhj0vC5QRkrgj9.jpg",
         "contextual_labels": {
@@ -167,47 +162,27 @@
             },
             {
               "confidence": "Verified",
-              "evidence": "Structured festival selection: New York Film Festival.",
+              "evidence": "",
               "family": "festival",
-              "label": "NYFF Selection"
+              "label": ""
             }
           ],
           "labels": [
             "Best Picture Watch",
-            "Acting Showcase",
-            "NYFF Selection"
+            "Acting Showcase"
           ],
           "primary_label": "Best Picture Watch",
           "secondary_labels": [
-            "Acting Showcase",
-            "NYFF Selection"
+            "Acting Showcase"
           ],
           "version": "phase7e_contextual_labels_v1"
         },
         "days_until_release": 116,
         "director": "James Gray",
         "distributor": "Neon",
-        "editorial_summary": "Paper Tiger is verified as the NYFF64 Opening Night film, with James Gray directing and NEON attached for release. Its current awards profile is Festival Watch pending NYFF reception and campaign signals.",
-        "festival_display_status": "Verified festival information: New York Film Festival.",
-        "festival_history": [
-          {
-            "award": "",
-            "confidence": "High",
-            "edition_year": "2026",
-            "festival_id": "new_york_film_festival",
-            "festival_name": "New York Film Festival",
-            "last_updated": "2026-07-18",
-            "nomination": "",
-            "premiere_type": "Premiere",
-            "screening_date": "",
-            "section": "Opening Night",
-            "selection_status": "Selected",
-            "signal": "Selected as the opening-night film of NYFF 2026.",
-            "source": "Structured Awards Intelligence record: New York Film Festival",
-            "source_type": "structured_festival_fields",
-            "verified": true
-          }
-        ],
+        "editorial_summary": "",
+        "festival_display_status": "",
+        "festival_history": [],
         "genres": [
           "Crime",
           "Drama",
@@ -226,8 +201,8 @@
               "legacy_dashboard_credited_talent_count": 9,
               "legacy_dashboard_director_profile_present": true,
               "legacy_dashboard_festival_award_count": 0,
-              "legacy_dashboard_festival_selection_count": 1,
-              "legacy_dashboard_festival_status": "Official Selection",
+              "legacy_dashboard_festival_selection_count": 0,
+              "legacy_dashboard_festival_status": "",
               "legacy_dashboard_precursor_award_count": 0,
               "legacy_dashboard_principal_cast_count": 8,
               "streaming_available_us": false,
@@ -271,9 +246,9 @@
           "timestamp": "2026-11-13",
           "title": "Release scheduled"
         },
-        "latest_intelligence": "Paper Tiger is verified as the NYFF64 Opening Night film, with James Gray directing and NEON attached for release. Its current awards profile is Festival Watch pending NYFF reception and campaign signals.",
+        "latest_intelligence": "",
         "media": {},
-        "next_signal": "Monitor NYFF reception, reviews, and any official release-campaign updates.",
+        "next_signal": "",
         "performance": {
           "box_office": {
             "budget": 15000000,
@@ -381,7 +356,7 @@
           "families": {
             "audience_momentum": 0.047,
             "awards_relevance": 2.4,
-            "festival_awards": 0.88,
+            "festival_awards": [],
             "talent_profile": 3.325
           },
           "generated_at": "2026-07-29T21:38:25Z",
@@ -433,14 +408,14 @@
         },
         "title": "Paper Tiger",
         "tmdb_id": "1381273",
-        "whats_changed": "Selected as the opening-night film of NYFF 2026.",
-        "why_watching": "James Gray\u2019s Paper Tiger is a verified NYFF64 Opening Night selection, making it an early festival and awards-season signal to monitor as release and reception develop."
+        "whats_changed": "",
+        "why_watching": ""
       },
       "preview": {
         "action_label": "View film",
         "director": "James Gray",
         "editorial_category": "Awards Contender",
-        "editorial_summary": "Paper Tiger is verified as the NYFF64 Opening Night film, with James Gray directing and NEON attached for release. Its current awards profile is Festival Watch pending NYFF reception and campaign signals.",
+        "editorial_summary": "",
         "positioning": {
           "fallbacks": [
             "left",
@@ -450,10 +425,10 @@
           "keep_inside_viewport": true,
           "preferred": "right"
         },
-        "primary_signal": "Selected as the opening-night film of NYFF 2026",
+        "primary_signal": "",
         "release_line": "In theaters Nov. 13",
         "title": "Paper Tiger",
-        "why_it_matters": "James Gray\u2019s Paper Tiger is a verified NYFF64 Opening Night selection, making it an early festival and awards-season signal to monitor as release and reception develop."
+        "why_it_matters": ""
       },
       "tile": {
         "awards_tier": "Strong Contender",
@@ -477,31 +452,23 @@
             },
             {
               "confidence": "Verified",
-              "evidence": "Structured festival selection: New York Film Festival.",
+              "evidence": "",
               "family": "festival",
-              "label": "NYFF Selection"
+              "label": ""
             }
           ],
           "labels": [
             "Best Picture Watch",
-            "Acting Showcase",
-            "NYFF Selection"
+            "Acting Showcase"
           ],
           "primary_label": "Best Picture Watch",
           "secondary_labels": [
-            "Acting Showcase",
-            "NYFF Selection"
+            "Acting Showcase"
           ],
           "version": "phase7e_contextual_labels_v1"
         },
         "detail_slug": "paper-tiger-1381273",
-        "discover_primary_tag": {
-          "class": "festival",
-          "icon": "spark",
-          "label": "NYFF Selection",
-          "source": "priority",
-          "version": "phase7f_discover_primary_tag_v1"
-        },
+        "discover_primary_tag": null,
         "filter_keys": [
           "all",
           "awards",

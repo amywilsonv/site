@@ -3,8 +3,10 @@ import { isAbsolute, join, sep } from "node:path";
 import type { PreviewData } from "./awards-preview/preview";
 import { buildAwardsDispatch, buildEditorialChanges, buildEditorialStories, displayFilmTitle } from "./awards-preview/editorial-data";
 import { buildHostedPreviewFixture, hostedPreviewFixtureEnabled } from "./hosted-preview-fixture";
+import { bestPictureLeaders, shortUpdate } from "./awards-preview/forecast-display.mjs";
 
-export type ForecastQuery = { view?: string; film?: string; category?: string };
+export type ForecastQuery = { view?: string; film?: string; category?: string; back?: string;
+  rankings?: string; rankedSearch?: string; rankedLimit?: string; compare?: string; snapshot?: string };
 const experimental = "EXPERIMENTAL_NOT_APPROVED_PUBLIC";
 
 export function rehearsalEnabled() {
@@ -31,6 +33,21 @@ export async function loadForecast(mode: "private" | "canonical"): Promise<Previ
         || forecast.model !== "best_picture_nomination_logit_v3"
         || !Array.isArray(forecast.films) || forecast.films.length < 30
         || !forecast.films.every((film: {rank: number; id: string}, index: number) => film.rank === index + 1 && typeof film.id === "string")) return null;
+    if (publicMode && process.env.SCREENING_ROOM_FESTIVAL_PUBLIC_CANDIDATE === "1") {
+      const restricted = /^(?:nyff|tiff|cannes|venice|sxsw|telluride|bfi london|afi fest|sundance(?: film festival)?|berlinale|berlin international film festival|new york film festival|toronto international film festival)$/i;
+      return {
+        ...forecast,
+        activities: (forecast.activities as PreviewData["activities"])?.filter(item => !restricted.test(item.source)),
+        films: forecast.films.map((film: PreviewData["films"][number]) => ({
+          ...film,
+          events: film.events.filter(event => !restricted.test(event.body)),
+          changes: {
+            ...film.changes,
+            new_evidence: film.changes.new_evidence?.filter(event => !restricted.test(event.body)),
+          },
+        })),
+      };
+    }
     return forecast;
   } catch {
     return null;
@@ -52,4 +69,15 @@ export function viewData(data: PreviewData, query: ForecastQuery): PreviewData {
       }),
       title: displayFilmTitle(film),
     })) };
+}
+
+export function publishedWatchlist(data: PreviewData | null) {
+  if (!data || data.fixture || rehearsalEnabled() || data.stage !== "pre_nomination") return null;
+  return {
+    generated: data.generated,
+    updated: shortUpdate(data.generated),
+    films: bestPictureLeaders<PreviewData["films"][number]>(data.films).map(({ id, rank, poster, review, title }) => ({
+      id, rank, poster, review, title: displayFilmTitle({ id, title }),
+    })),
+  };
 }

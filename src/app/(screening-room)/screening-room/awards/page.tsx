@@ -4,6 +4,8 @@ import { loadForecast, rehearsalEnabled, viewData, type ForecastQuery } from "..
 import { academyCeremonyUrl, loadOfficialNominees, officialNomineesModeEnabled } from "../../official-nominees";
 import { ScreeningRoomFrame } from "../../screening-room-frame";
 import { hostedPreviewFixtureEnabled } from "../../hosted-preview-fixture";
+import { filmHref, forecastWork } from "../../catalog";
+import { safeFilmOrigin } from "../../../../../public/awards-intelligence/screening-room-context.mjs";
 import s from "../../awards-preview/preview.module.css";
 
 export const dynamic = "force-dynamic";
@@ -31,6 +33,15 @@ export default async function Awards({ searchParams }: { searchParams: Promise<F
       for (const value of Array.isArray(values) ? values : [values]) if (value) params.append(key, value);
     }
     redirect(`/screening-room/${params.size ? "?" + params.toString() : ""}#awards-intelligence`);
+  }
+  if (!data.fixture && !rehearsalEnabled() && typeof query.film === "string") {
+    const work = forecastWork(query.film, data.recordId);
+    if (data.films.some(film => film.id === query.film || forecastWork(film.id, data.recordId) === work)) {
+      const params = new URLSearchParams({ from: "awards" });
+      const back = safeFilmOrigin(query.back);
+      if (back) params.set("back", back);
+      redirect(`${filmHref(work)}?${params}#forecast`);
+    }
   }
   return <Preview data={viewData(data, query)} query={query} />;
 }

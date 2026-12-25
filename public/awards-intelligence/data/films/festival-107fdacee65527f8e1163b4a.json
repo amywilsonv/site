@@ -5,7 +5,7 @@
     "awards_tier": "No Current Awards Case",
     "comparable_nominees": [],
     "confidence": 0,
-    "current_awards_profile": "Festival Watch",
+    "current_awards_profile": "",
     "explanation": "Film-discovery record only; not a nominee forecast.",
     "predicted_categories": [],
     "probabilities": {}
@@ -33,7 +33,7 @@
     "franchise": "",
     "release_strategy": "",
     "studio": [
-      "ARP S\u00e9lection"
+      "ARP Sélection"
     ]
   },
   "diagnostics": {
@@ -43,28 +43,19 @@
     "relationship_counts": {}
   },
   "editorial": {
-    "discovery_reason": "Approved official festival lineup source",
-    "editorial_category": "Festival Watch",
-    "editorial_summary": "Source-backed official approved-festival lineup discovery record.",
+    "discovery_reason": "",
+    "editorial_category": "",
+    "editorial_summary": "",
     "importance_tier": "Watchlist",
-    "primary_story": "Official festival lineup discovery",
+    "primary_story": "",
     "story_strength": "Developing",
-    "why_it_matters": "Source-backed official approved-festival lineup discovery record."
+    "why_it_matters": ""
   },
   "festival": {
     "awards_received": [],
-    "display_status": "Official Selection",
-    "festival_history": [
-      {
-        "festival_name": "Cannes",
-        "festival_year": 2026,
-        "last_updated": "2026-08-16T00:00:00Z",
-        "section": "Un Certain Regard",
-        "signal": "Official festival lineup source.",
-        "source_url": "https://www.festival-cannes.com/en/press/press-releases/the-films-of-the-official-selection-2026/"
-      }
-    ],
-    "festival_status": "Official Selection",
+    "display_status": "",
+    "festival_history": [],
+    "festival_status": "",
     "premiere_type": ""
   },
   "film_identity": {
@@ -88,7 +79,6 @@
     "release_date": "2026-06-17",
     "release_display": "2026-06-17",
     "runtime": 0,
-    "synopsis": "Alice, a sociology researcher, and Volodymyr, a pianist, are going to have a child! They will call him Ulysses. Except that Ulysses, at one year old, doesn't fit the growth charts. Too small, too thin, and he still isn't walking. The verdict comes down: Ulysses won't be like the others. But how will he be?",
     "title": "ULYSSE",
     "tmdb_id": "1383287"
   },
@@ -105,9 +95,9 @@
     "profile_version": "phase6a_registry_canonical_id_bridge_slice57_enriched",
     "registry": {
       "canonical_film_id": "festival-107fdacee65527f8e1163b4a",
-      "discovery_sources": "Cannes",
+      "discovery_sources": "",
       "first_seen_date": "2026-08-16",
-      "source_paths": "https://www.festival-cannes.com/en/press/press-releases/the-films-of-the-official-selection-2026/",
+      "source_paths": "",
       "tmdb_enriched_at": "2026-08-16",
       "tmdb_enrichment_source": "slice_56_high_confidence_recoverability_audit"
     },
@@ -135,15 +125,13 @@
     "narrative_importance": 0,
     "next_signal": "Monitor distributor, release, and TMDb enrichment updates.",
     "release_relevance": 0,
-    "watch_triggers": [
-      "Official Festival Lineup"
-    ],
+    "watch_triggers": [],
     "whats_changed": "Added through canonical registry current-season export bridge."
   },
   "talent": {
     "director": "Laetitia MASSON",
     "principal_cast": [
-      "\u00c9lodie Bouchez",
+      "Élodie Bouchez",
       "Stanislas Merhar",
       "Romane Bohringer",
       "Sebastien Judea",

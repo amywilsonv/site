@@ -186,26 +186,9 @@
   },
   "festival": {
     "awards_received": [],
-    "display_status": "Official Selection",
-    "festival_history": [
-      {
-        "festival_name": "Venice",
-        "festival_year": 2026,
-        "last_updated": "2026-08-16T00:00:00Z",
-        "section": "Venezia 83 Competition",
-        "signal": "Official festival lineup source.",
-        "source_url": "https://www.labiennale.org/en/cinema/2026/venezia-83-competition"
-      },
-      {
-        "festival_name": "TIFF",
-        "festival_year": 2026,
-        "last_updated": "2026-08-16T00:00:00Z",
-        "section": "Special Presentations",
-        "signal": "Festival selection recovered from authoritative secondary reproduction after official detail page access was blocked.",
-        "source_url": "https://en.wikipedia.org/wiki/2026_Toronto_International_Film_Festival"
-      }
-    ],
-    "festival_status": "Official Selection",
+    "display_status": "",
+    "festival_history": [],
+    "festival_status": "",
     "premiere_type": ""
   },
   "film_identity": {
@@ -230,7 +213,6 @@
     "release_date": "2026-11-06",
     "release_display": "In theaters Nov. 6",
     "runtime": 118,
-    "synopsis": "Shortly before the 1973 Chilean coup, CIA agents Chris and Lee are dispatched from Santiago to Easter Island by their bureau chief, MJ. Amongst the Island's iconic statues, and as the longtime partners wrestle with their dark pasts and present conspiracies, Chris's newfound bond with a pair of rebellious students threatens to send everyone\u2019s trip to this remote paradise sideways.",
     "title": "Wild Horse Nine",
     "tmdb_id": "891621"
   },
@@ -298,8 +280,8 @@
     "generated_at": "slice57_current_discovery_enrichment",
     "profile_version": "phase6a_registry_canonical_id_bridge_slice57_enriched",
     "registry": {
-      "discovery_sources": "TIFF",
-      "source_paths": "https://en.wikipedia.org/wiki/2026_Toronto_International_Film_Festival"
+      "discovery_sources": "",
+      "source_paths": ""
     },
     "source_data_date": "2026-07-20"
   },
@@ -602,7 +584,7 @@
       "Tom Waits",
       "Mariana di Girolamo",
       "Paola Giannini",
-      "Ail\u00edn Salas"
+      "Ailín Salas"
     ],
     "producers": [],
     "writers": [

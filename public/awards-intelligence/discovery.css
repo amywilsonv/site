@@ -1852,7 +1852,7 @@ h2 { margin: 0; font-size: 22px; }
   margin-bottom: 6px;
 }
 .empty p { margin: 0; }
-.error-state p { max-width: 760px; }
+.error-state p { max-width: 760px; overflow-wrap: anywhere; }
 
 .skeleton {
   position: relative;
@@ -1880,6 +1880,7 @@ h2 { margin: 0; font-size: 22px; }
 .skeleton-line.wide { width: min(620px, 80vw); }
 .skeleton-line.short { width: min(180px, 46vw); }
 .skeleton-card {
+  width: 100%;
   aspect-ratio: 2 / 3;
   min-height: 260px;
 }

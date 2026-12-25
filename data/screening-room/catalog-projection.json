@@ -1,0 +1,1954 @@
+{
+  "version": 1,
+  "forecastRecord": "bp-nom-20261207T142523304862Z-cd544d52",
+  "registry": {
+    "1056360": "registry:87880cea-04c5-4e47-a83d-411a18cf28dd",
+    "1219620": "registry:47a553da-e2a9-4cbf-80b6-38f6dfff600d",
+    "1263012": "registry:6e38edcc-185e-4576-91cb-e2e317711faa",
+    "346698": "registry:5b4f6467-a89f-4ec6-b3b0-08b83ba992fc",
+    "359940": "registry:b449a520-4836-43ba-888c-1c43c6f345a8",
+    "374720": "registry:e4eb81fd-170f-4dfa-a721-6b4adc8a55cd",
+    "391713": "registry:61886a6e-ea35-46ef-ab4f-acb0b5d9d128",
+    "398818": "registry:d3bbb89a-ae5d-4838-beba-fa9fca347645",
+    "399055": "registry:dceaa667-25bf-434a-83dc-67d2d29b7075",
+    "399404": "registry:eff15f78-098d-495d-8b37-c1476da06e6b",
+    "400617": "registry:abb40a52-bcd8-4692-ab50-1251071214b8",
+    "419430": "registry:4b3b17db-2964-4fc8-b84e-f5a5781964c4",
+    "446354": "registry:9969b1d0-f9e8-40f1-85d2-46d7b7293890",
+    "466420": "registry:68026639-cb31-4e02-908b-c59a66f92270",
+    "467244": "registry:a7a09da6-0cd8-45a5-8e63-2b1715c90a34",
+    "523607": "registry:7f345fab-4999-445e-afb1-79776b0da806",
+    "666277": "registry:5e13c35f-46bc-4d59-acf5-40c723d7404e",
+    "792307": "registry:82406a42-512d-4274-bdba-c776bc81af75",
+    "840430": "registry:3add0c8e-aacb-46bb-96ec-5cf273befdac",
+    "872585": "registry:5c0eb5d5-fe3e-4dd1-95e3-892962ae7655",
+    "915935": "registry:5b815927-f76f-49c3-8480-bc292b0a0637"
+  },
+  "conflicts": [],
+  "reviewed": [
+    {
+      "id": "work:b93c4f34-9e83-45ed-af06-53402413e967",
+      "tmdb": "1476614",
+      "imdb": "tt36834996",
+      "forecastAliases": [
+        "tmdb:1476614",
+        "unresolved:0b449a5fbb86da264c21"
+      ],
+      "recognition": []
+    },
+    {
+      "id": "work:e8eb55c9-9531-4553-affa-7e0fbb998f8d",
+      "tmdb": "1400357",
+      "imdb": "tt34966562",
+      "forecastAliases": [
+        "tmdb:1400357",
+        "unresolved:1158b5422572a089032a"
+      ],
+      "recognition": [
+        {
+          "body": "Gotham",
+          "kind": "nominee",
+          "category": "Outstanding Lead Performance",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "date": "2026-10-28",
+          "recipients": [
+            "Ian McKellen"
+          ],
+          "participant": null,
+          "receipt": [
+            "07f8c26dd63d110c0396100e0a2e32c155c61ac4ebf3dc83a81ea6d6b8c18b00"
+          ],
+          "originalId": "unresolved:1158b5422572a089032a"
+        }
+      ]
+    },
+    {
+      "id": "work:2a020027-7df9-4d2d-b9e7-c166af1ab35c",
+      "tmdb": "1503762",
+      "imdb": "tt13609648",
+      "forecastAliases": [
+        "tmdb:1503762",
+        "unresolved:16699fe4b3fe7cc73ba3"
+      ],
+      "recognition": [
+        {
+          "body": "Gotham",
+          "kind": "nominee",
+          "category": "Outstanding Supporting Performance",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "date": "2026-10-28",
+          "recipients": [
+            "Esmé Creed-Miles"
+          ],
+          "participant": null,
+          "receipt": [
+            "07f8c26dd63d110c0396100e0a2e32c155c61ac4ebf3dc83a81ea6d6b8c18b00"
+          ],
+          "originalId": "unresolved:16699fe4b3fe7cc73ba3"
+        }
+      ]
+    },
+    {
+      "id": "work:0dd48e1e-cc05-44e8-a72a-9c9988ef695e",
+      "tmdb": "1400756",
+      "imdb": "tt33562917",
+      "forecastAliases": [
+        "tmdb:1400756",
+        "unresolved:1f881cfcd5c6adc1e1a8"
+      ],
+      "recognition": [
+        {
+          "body": "Gotham",
+          "kind": "nominee",
+          "category": "Breakthrough Director",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "date": "2026-10-28",
+          "recipients": [
+            "Joel Alfonso Vargas"
+          ],
+          "participant": null,
+          "receipt": [
+            "07f8c26dd63d110c0396100e0a2e32c155c61ac4ebf3dc83a81ea6d6b8c18b00"
+          ],
+          "originalId": "unresolved:1f881cfcd5c6adc1e1a8"
+        }
+      ]
+    },
+    {
+      "id": "work:f9d7a38b-13a2-4b70-aa92-07f67ee27b63",
+      "tmdb": "1391239",
+      "imdb": "tt34718200",
+      "forecastAliases": [
+        "tmdb:1391239",
+        "unresolved:40e17d994fe1b732bebc"
+      ],
+      "recognition": [
+        {
+          "body": "Gotham",
+          "kind": "winner",
+          "category": "Outstanding Lead Performance",
+          "source": "https://thegotham.org/press/winners-36th-edition-of-the-gothams/",
+          "date": "2026-12-01",
+          "recipients": [
+            "Julianne Moore"
+          ],
+          "participant": null,
+          "receipt": [
+            "4295bc3cd785bba0f6adbf06332b248c7a1e5dde3ece8aa51a0583e8cf394e78"
+          ],
+          "originalId": "unresolved:40e17d994fe1b732bebc"
+        }
+      ]
+    },
+    {
+      "id": "work:ef944e4b-63e0-47b2-8b40-7c2b3b96ec4e",
+      "tmdb": "1380316",
+      "imdb": "tt34379307",
+      "forecastAliases": [
+        "tmdb:1380316",
+        "unresolved:446bffb549e7fb8aeb25"
+      ],
+      "recognition": [
+        {
+          "body": "Gotham",
+          "kind": "nominee",
+          "category": "Breakthrough Director",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "date": "2026-10-28",
+          "recipients": [
+            "Aleshea Harris"
+          ],
+          "participant": null,
+          "receipt": [
+            "07f8c26dd63d110c0396100e0a2e32c155c61ac4ebf3dc83a81ea6d6b8c18b00"
+          ],
+          "originalId": "unresolved:446bffb549e7fb8aeb25"
+        }
+      ]
+    },
+    {
+      "id": "work:7e07c031-6c3d-4a2c-ba52-c6257fbbb27e",
+      "tmdb": "1630464",
+      "imdb": "tt33335610",
+      "forecastAliases": [
+        "tmdb:1630464",
+        "unresolved:7d57a66baf26876b30fc"
+      ],
+      "recognition": [
+        {
+          "body": "Gotham",
+          "kind": "winner",
+          "category": "Best Adapted Screenplay",
+          "source": "https://thegotham.org/press/winners-36th-edition-of-the-gothams/",
+          "date": "2026-12-01",
+          "recipients": [
+            "Chuko Esiri"
+          ],
+          "participant": null,
+          "receipt": [
+            "4295bc3cd785bba0f6adbf06332b248c7a1e5dde3ece8aa51a0583e8cf394e78"
+          ],
+          "originalId": "unresolved:7d57a66baf26876b30fc"
+        }
+      ]
+    },
+    {
+      "id": "work:5aec8263-c29c-40fd-96f8-a14f94384892",
+      "tmdb": "1240889",
+      "imdb": "tt35298123",
+      "forecastAliases": [
+        "tmdb:1240889",
+        "unresolved:871dc1600e1ac8ef5a0e"
+      ],
+      "recognition": [
+        {
+          "body": "Gotham",
+          "kind": "winner",
+          "category": "Best Director",
+          "source": "https://thegotham.org/press/winners-36th-edition-of-the-gothams/",
+          "date": "2026-12-01",
+          "recipients": [
+            "Jane Schoenbrun"
+          ],
+          "participant": null,
+          "receipt": [
+            "4295bc3cd785bba0f6adbf06332b248c7a1e5dde3ece8aa51a0583e8cf394e78"
+          ],
+          "originalId": "unresolved:871dc1600e1ac8ef5a0e"
+        }
+      ]
+    },
+    {
+      "id": "work:dcc97efe-0c41-4712-aa90-3a0d8d3691fa",
+      "tmdb": "1437396",
+      "imdb": "tt35856037",
+      "forecastAliases": [
+        "tmdb:1437396",
+        "unresolved:9ea85c0ada33c8b2066e"
+      ],
+      "recognition": [
+        {
+          "body": "Gotham",
+          "kind": "winner",
+          "category": "Breakthrough Performer",
+          "source": "https://thegotham.org/press/winners-36th-edition-of-the-gothams/",
+          "date": "2026-12-01",
+          "recipients": [
+            "Adia"
+          ],
+          "participant": null,
+          "receipt": [
+            "4295bc3cd785bba0f6adbf06332b248c7a1e5dde3ece8aa51a0583e8cf394e78"
+          ],
+          "originalId": "unresolved:9ea85c0ada33c8b2066e"
+        }
+      ]
+    },
+    {
+      "id": "work:ae42bd37-1a39-42b7-835e-0366757b6fbd",
+      "tmdb": "1517868",
+      "imdb": "tt37675037",
+      "forecastAliases": [
+        "tmdb:1517868",
+        "unresolved:c9a3983645b26d735ad6"
+      ],
+      "recognition": [
+        {
+          "body": "Gotham",
+          "kind": "nominee",
+          "category": "Breakthrough Director",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "date": "2026-10-28",
+          "recipients": [
+            "John Early"
+          ],
+          "participant": null,
+          "receipt": [
+            "07f8c26dd63d110c0396100e0a2e32c155c61ac4ebf3dc83a81ea6d6b8c18b00"
+          ],
+          "originalId": "unresolved:c9a3983645b26d735ad6"
+        },
+        {
+          "body": "Gotham",
+          "kind": "nominee",
+          "category": "Outstanding Lead Performance",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "date": "2026-10-28",
+          "recipients": [
+            "John Early"
+          ],
+          "participant": null,
+          "receipt": [
+            "07f8c26dd63d110c0396100e0a2e32c155c61ac4ebf3dc83a81ea6d6b8c18b00"
+          ],
+          "originalId": "unresolved:c9a3983645b26d735ad6"
+        }
+      ]
+    },
+    {
+      "id": "work:c1697b89-6b8b-4afd-9850-3aac8acb14ec",
+      "tmdb": "1021848",
+      "imdb": "tt27541205",
+      "forecastAliases": [
+        "tmdb:1021848",
+        "unresolved:e6301c61ee371366c783"
+      ],
+      "recognition": [
+        {
+          "body": "Gotham",
+          "kind": "winner",
+          "category": "Outstanding Supporting Performance",
+          "source": "https://thegotham.org/press/winners-36th-edition-of-the-gothams/",
+          "date": "2026-12-01",
+          "recipients": [
+            "Tom Courtenay"
+          ],
+          "participant": null,
+          "receipt": [
+            "4295bc3cd785bba0f6adbf06332b248c7a1e5dde3ece8aa51a0583e8cf394e78"
+          ],
+          "originalId": "unresolved:e6301c61ee371366c783"
+        },
+        {
+          "body": "Gotham",
+          "kind": "nominee",
+          "category": "Outstanding Supporting Performance",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "date": "2026-10-28",
+          "recipients": [
+            "Tom Courtenay"
+          ],
+          "participant": null,
+          "receipt": [
+            "07f8c26dd63d110c0396100e0a2e32c155c61ac4ebf3dc83a81ea6d6b8c18b00"
+          ],
+          "originalId": "unresolved:e6301c61ee371366c783"
+        }
+      ]
+    },
+    {
+      "id": "work:2c6134fa-5757-44dc-977f-0b086598a82d",
+      "tmdb": "1154730",
+      "imdb": "tt36107185",
+      "forecastAliases": [
+        "tmdb:1154730",
+        "unresolved:f648beaa720cff6e4897"
+      ],
+      "recognition": [
+        {
+          "body": "Gotham",
+          "kind": "winner",
+          "category": "Breakthrough Director",
+          "source": "https://thegotham.org/press/winners-36th-edition-of-the-gothams/",
+          "date": "2026-12-01",
+          "recipients": [
+            "Marine Atlan"
+          ],
+          "participant": null,
+          "receipt": [
+            "4295bc3cd785bba0f6adbf06332b248c7a1e5dde3ece8aa51a0583e8cf394e78"
+          ],
+          "originalId": "unresolved:f648beaa720cff6e4897"
+        }
+      ]
+    }
+  ],
+  "historical": [
+    {
+      "id": "registry:d3bbb89a-ae5d-4838-beba-fa9fca347645",
+      "tmdb": "398818",
+      "imdb": "tt5726616",
+      "title": "Call Me by Your Name",
+      "aliases": [
+        "Call Me by Your Name"
+      ],
+      "year": 2017,
+      "poster": "/mZ4gBdfkhP9tvLH1DO4m4HYtiyi.jpg",
+      "backdrop": "/fwf4L3r2ZU9ptOB9nOo5nuVLo1i.jpg",
+      "runtime": 132,
+      "genres": [
+        "Romance",
+        "Drama"
+      ],
+      "releaseDate": "2017-10-01",
+      "recognition": [
+        {
+          "body": "Academy Awards",
+          "category": "Best Actor",
+          "kind": "nominee",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "Timothée Chalamet"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Actor"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Picture",
+          "kind": "nominee",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "Peter Spears, Luca Guadagnino, Emilie Georges, and Marco Morabito"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Picture"
+        }
+      ],
+      "festivals": [],
+      "directors": [
+        "Luca Guadagnino"
+      ],
+      "cast": [
+        "Timothée Chalamet",
+        "Armie Hammer",
+        "Michael Stuhlbarg",
+        "Amira Casar",
+        "Esther Garrel",
+        "Victoire du Bois",
+        "Vanda Capriolo",
+        "Antonio Rimoldi"
+      ]
+    },
+    {
+      "id": "registry:eff15f78-098d-495d-8b37-c1476da06e6b",
+      "tmdb": "399404",
+      "imdb": "tt4555426",
+      "title": "Darkest Hour",
+      "aliases": [
+        "Darkest Hour"
+      ],
+      "year": 2017,
+      "poster": "/xa6G3aKlysQeVg9wOb0dRcIGlWu.jpg",
+      "backdrop": "/6prkTmEEsB3f9hhKBzUePLe27b2.jpg",
+      "runtime": 125,
+      "genres": [
+        "Drama",
+        "History"
+      ],
+      "releaseDate": "2017-11-22",
+      "recognition": [
+        {
+          "body": "Academy Awards",
+          "category": "Best Actor",
+          "kind": "nominee",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "Gary Oldman"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Actor"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Actor",
+          "kind": "winner",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "Gary Oldman"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Actor"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Picture",
+          "kind": "nominee",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "Tim Bevan, Eric Fellner, Lisa Bruce, Anthony McCarten, and Douglas Urbanski"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Picture"
+        }
+      ],
+      "festivals": [],
+      "directors": [
+        "Joe Wright"
+      ],
+      "cast": [
+        "Gary Oldman",
+        "Stephen Dillane",
+        "Lily James",
+        "Ronald Pickup",
+        "Ben Mendelsohn",
+        "Kristin Scott Thomas",
+        "Nicholas Jones",
+        "Samuel West"
+      ]
+    },
+    {
+      "id": "registry:e4eb81fd-170f-4dfa-a721-6b4adc8a55cd",
+      "tmdb": "374720",
+      "imdb": "tt5013056",
+      "title": "Dunkirk",
+      "aliases": [
+        "Dunkirk"
+      ],
+      "year": 2017,
+      "poster": "/b4Oe15CGLL61Ped0RAS9JpqdmCt.jpg",
+      "backdrop": "/ddIkmH3TpR6XSc47jj0BrGK5Rbz.jpg",
+      "runtime": 107,
+      "genres": [
+        "War",
+        "Action",
+        "Drama"
+      ],
+      "releaseDate": "2017-07-19",
+      "recognition": [
+        {
+          "body": "Academy Awards",
+          "category": "Best Director",
+          "kind": "nominee",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "Christopher Nolan"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Director"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Picture",
+          "kind": "nominee",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "Emma Thomas and Christopher Nolan"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Picture"
+        }
+      ],
+      "festivals": [],
+      "directors": [
+        "Christopher Nolan"
+      ],
+      "cast": [
+        "Fionn Whitehead",
+        "Tom Hardy",
+        "Mark Rylance",
+        "Kenneth Branagh",
+        "Cillian Murphy",
+        "Barry Keoghan",
+        "Harry Styles",
+        "Aneurin Barnard"
+      ]
+    },
+    {
+      "id": "registry:4b3b17db-2964-4fc8-b84e-f5a5781964c4",
+      "tmdb": "419430",
+      "imdb": "tt5052448",
+      "title": "Get Out",
+      "aliases": [
+        "Get Out"
+      ],
+      "year": 2017,
+      "poster": "/mE24wUCfjK8AoBBjaMjho7Rczr7.jpg",
+      "backdrop": "/o8dPH0ZSIyyViP6rjRX1djwCUwI.jpg",
+      "runtime": 104,
+      "genres": [
+        "Mystery",
+        "Thriller",
+        "Horror"
+      ],
+      "releaseDate": "2017-02-24",
+      "recognition": [
+        {
+          "body": "Academy Awards",
+          "category": "Best Actor",
+          "kind": "nominee",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "Daniel Kaluuya"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Actor"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Director",
+          "kind": "nominee",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "Jordan Peele"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Director"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Picture",
+          "kind": "nominee",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "Sean McKittrick, Jason Blum, Edward H. Hamm Jr., and Jordan Peele"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Picture"
+        }
+      ],
+      "festivals": [],
+      "directors": [
+        "Jordan Peele"
+      ],
+      "cast": [
+        "Daniel Kaluuya",
+        "Allison Williams",
+        "Catherine Keener",
+        "Bradley Whitford",
+        "Caleb Landry Jones",
+        "Marcus Henderson",
+        "Betty Gabriel",
+        "LaKeith Stanfield"
+      ]
+    },
+    {
+      "id": "registry:61886a6e-ea35-46ef-ab4f-acb0b5d9d128",
+      "tmdb": "391713",
+      "imdb": "tt4925292",
+      "title": "Lady Bird",
+      "aliases": [
+        "Lady Bird"
+      ],
+      "year": 2017,
+      "poster": "/gl66K7zRdtNYGrxyS2YDUP5ASZd.jpg",
+      "backdrop": "/jwBiY1kE5089i2WpfS1MHDYp3VO.jpg",
+      "runtime": 94,
+      "genres": [
+        "Drama",
+        "Comedy"
+      ],
+      "releaseDate": "2017-09-01",
+      "recognition": [
+        {
+          "body": "Academy Awards",
+          "category": "Best Actress",
+          "kind": "nominee",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "Saoirse Ronan"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Actress"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Director",
+          "kind": "nominee",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "Greta Gerwig"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Director"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Picture",
+          "kind": "nominee",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "Scott Rudin, Eli Bush, and Evelyn O'Neill"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Picture"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Supporting Actress",
+          "kind": "nominee",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "Laurie Metcalf"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Supporting_Actress"
+        }
+      ],
+      "festivals": [],
+      "directors": [
+        "Greta Gerwig"
+      ],
+      "cast": [
+        "Saoirse Ronan",
+        "Laurie Metcalf",
+        "Tracy Letts",
+        "Lucas Hedges",
+        "Timothée Chalamet",
+        "Beanie Feldstein",
+        "Lois Smith",
+        "Stephen McKinley Henderson"
+      ]
+    },
+    {
+      "id": "registry:abb40a52-bcd8-4692-ab50-1251071214b8",
+      "tmdb": "400617",
+      "imdb": "tt5776858",
+      "title": "Phantom Thread",
+      "aliases": [
+        "Phantom Thread"
+      ],
+      "year": 2017,
+      "poster": "/hgoWjp9Sh0MI97eAMZCnIoVfgvq.jpg",
+      "backdrop": "/sJZd1H4cl2Nxhj0nutVCK5pMczL.jpg",
+      "runtime": 130,
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "releaseDate": "2017-12-25",
+      "recognition": [
+        {
+          "body": "Academy Awards",
+          "category": "Best Actor",
+          "kind": "nominee",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "Daniel Day-Lewis"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Actor"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Director",
+          "kind": "nominee",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "Paul Thomas Anderson"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Director"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Picture",
+          "kind": "nominee",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "JoAnne Sellar, Paul Thomas Anderson, Megan Ellison, and Daniel Lupi"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Picture"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Supporting Actress",
+          "kind": "nominee",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "Lesley Manville"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Supporting_Actress"
+        }
+      ],
+      "festivals": [],
+      "directors": [
+        "Paul Thomas Anderson"
+      ],
+      "cast": [
+        "Daniel Day-Lewis",
+        "Vicky Krieps",
+        "Lesley Manville",
+        "Camilla Rutherford",
+        "Gina McKee",
+        "Brian Gleeson",
+        "Harriet Sansom Harris",
+        "Lujza Richter"
+      ]
+    },
+    {
+      "id": "registry:9969b1d0-f9e8-40f1-85d2-46d7b7293890",
+      "tmdb": "446354",
+      "imdb": "tt6294822",
+      "title": "The Post",
+      "aliases": [
+        "The Post"
+      ],
+      "year": 2017,
+      "poster": "/h4XG3g6uMMPIBPjAoQhC2QIMdkl.jpg",
+      "backdrop": "/8sb4aBST28vN3rBz704XJczS0Ld.jpg",
+      "runtime": 116,
+      "genres": [
+        "Drama",
+        "History"
+      ],
+      "releaseDate": "2017-12-22",
+      "recognition": [
+        {
+          "body": "Academy Awards",
+          "category": "Best Actress",
+          "kind": "nominee",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "Meryl Streep"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Actress"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Picture",
+          "kind": "nominee",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "Amy Pascal, Steven Spielberg, and Kristie Macosko Krieger"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Picture"
+        }
+      ],
+      "festivals": [],
+      "directors": [
+        "Steven Spielberg"
+      ],
+      "cast": [
+        "Meryl Streep",
+        "Tom Hanks",
+        "Sarah Paulson",
+        "Bob Odenkirk",
+        "Tracy Letts",
+        "Bradley Whitford",
+        "Bruce Greenwood",
+        "Matthew Rhys"
+      ]
+    },
+    {
+      "id": "registry:dceaa667-25bf-434a-83dc-67d2d29b7075",
+      "tmdb": "399055",
+      "imdb": "tt5580390",
+      "title": "The Shape of Water",
+      "aliases": [
+        "The Shape of Water"
+      ],
+      "year": 2017,
+      "poster": "/9zfwPffUXpBrEP26yp0q1ckXDcj.jpg",
+      "backdrop": "/abirSHwWgKajV3hXhaIR5lcCIXe.jpg",
+      "runtime": 123,
+      "genres": [
+        "Drama",
+        "Fantasy",
+        "Romance"
+      ],
+      "releaseDate": "2017-12-01",
+      "recognition": [
+        {
+          "body": "Academy Awards",
+          "category": "Best Actress",
+          "kind": "nominee",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "Sally Hawkins"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Actress"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Director",
+          "kind": "nominee",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "Guillermo del Toro"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Director"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Director",
+          "kind": "winner",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "Guillermo del Toro"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Director"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Picture",
+          "kind": "nominee",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "Guillermo del Toro and J. Miles Dale"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Picture"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Picture",
+          "kind": "winner",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "Guillermo del Toro and J. Miles Dale"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Picture"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Supporting Actor",
+          "kind": "nominee",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "Richard Jenkins"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Supporting_Actor"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Supporting Actress",
+          "kind": "nominee",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "Octavia Spencer"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Supporting_Actress"
+        }
+      ],
+      "festivals": [],
+      "directors": [
+        "Guillermo del Toro"
+      ],
+      "cast": [
+        "Sally Hawkins",
+        "Michael Shannon",
+        "Richard Jenkins",
+        "Octavia Spencer",
+        "Michael Stuhlbarg",
+        "Doug Jones",
+        "David Hewlett",
+        "Nick Searcy"
+      ]
+    },
+    {
+      "id": "registry:b449a520-4836-43ba-888c-1c43c6f345a8",
+      "tmdb": "359940",
+      "imdb": "tt5027774",
+      "title": "Three Billboards Outside Ebbing, Missouri",
+      "aliases": [
+        "Three Billboards Outside Ebbing, Missouri"
+      ],
+      "year": 2017,
+      "poster": "/bRYLt8fV82tdVoDppSFTZIcJiLN.jpg",
+      "backdrop": "/oQHF0Y4gCw6VdPmapjsbZoxY2ht.jpg",
+      "runtime": 115,
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "releaseDate": "2017-12-01",
+      "recognition": [
+        {
+          "body": "Academy Awards",
+          "category": "Best Actress",
+          "kind": "nominee",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "Frances McDormand"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Actress"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Actress",
+          "kind": "winner",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "Frances McDormand"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Actress"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Picture",
+          "kind": "nominee",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "Graham Broadbent, Peter Czernin, and Martin McDonagh"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Picture"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Supporting Actor",
+          "kind": "nominee",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "Sam Rockwell"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Supporting_Actor"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Supporting Actor",
+          "kind": "nominee",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "Woody Harrelson"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Supporting_Actor"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Supporting Actor",
+          "kind": "winner",
+          "date": "2018-03-04",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018",
+          "recipients": [
+            "Sam Rockwell"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Supporting_Actor"
+        }
+      ],
+      "festivals": [],
+      "directors": [
+        "Martin McDonagh"
+      ],
+      "cast": [
+        "Frances McDormand",
+        "Woody Harrelson",
+        "Sam Rockwell",
+        "Abbie Cornish",
+        "Lucas Hedges",
+        "Željko Ivanek",
+        "Caleb Landry Jones",
+        "Clarke Peters"
+      ]
+    },
+    {
+      "id": "registry:87880cea-04c5-4e47-a83d-411a18cf28dd",
+      "tmdb": "1056360",
+      "imdb": "tt23561236",
+      "title": "American Fiction",
+      "aliases": [
+        "American Fiction"
+      ],
+      "year": 2023,
+      "poster": "/57MFWGHarg9jid7yfDTka4RmcMU.jpg",
+      "backdrop": "/3mpgltEMgPf8zFtPnAWdDVN8ZT1.jpg",
+      "runtime": 117,
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "releaseDate": "2023-11-10",
+      "recognition": [
+        {
+          "body": "Academy Awards",
+          "category": "Best Actor",
+          "kind": "nominee",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Jeffrey Wright"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Actor"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Picture",
+          "kind": "nominee",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Ben LeClair, Nikos Karamigios, Cord Jefferson, and Jermaine Johnson"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Picture"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Supporting Actor",
+          "kind": "nominee",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Sterling K. Brown"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Supporting_Actor"
+        }
+      ],
+      "festivals": [],
+      "directors": [
+        "Cord Jefferson"
+      ],
+      "cast": [
+        "Jeffrey Wright",
+        "John Ortiz",
+        "Erika Alexander",
+        "Leslie Uggams",
+        "Sterling K. Brown",
+        "Skyler Wright",
+        "John Ales",
+        "Patrick Fischler"
+      ]
+    },
+    {
+      "id": "registry:5b815927-f76f-49c3-8480-bc292b0a0637",
+      "tmdb": "915935",
+      "imdb": "tt17009710",
+      "title": "Anatomy of a Fall",
+      "aliases": [
+        "Anatomie d'une chute",
+        "Anatomy of a Fall"
+      ],
+      "year": 2023,
+      "poster": "/1ho0d4LNZw3Y0voeKmSvPSgJOJ2.jpg",
+      "backdrop": "/lDVl2jf6VB8ODl1olZ6FLvOV1gX.jpg",
+      "runtime": 151,
+      "genres": [
+        "Thriller",
+        "Mystery",
+        "Crime"
+      ],
+      "releaseDate": "2023-08-23",
+      "recognition": [
+        {
+          "body": "Academy Awards",
+          "category": "Best Actress",
+          "kind": "nominee",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Sandra Hüller"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Actress"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Director",
+          "kind": "nominee",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Justine Triet"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Director"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Picture",
+          "kind": "nominee",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Marie-Ange Luciani and David Thion"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Picture"
+        }
+      ],
+      "festivals": [],
+      "directors": [
+        "Justine Triet"
+      ],
+      "cast": [
+        "Sandra Hüller",
+        "Swann Arlaud",
+        "Milo Machado-Graner",
+        "Antoine Reinartz",
+        "Samuel Theis",
+        "Jehnny Beth",
+        "Saadia Bentaïeb",
+        "Camille Rutherford"
+      ]
+    },
+    {
+      "id": "registry:5b4f6467-a89f-4ec6-b3b0-08b83ba992fc",
+      "tmdb": "346698",
+      "imdb": "tt1517268",
+      "title": "Barbie",
+      "aliases": [
+        "Barbie"
+      ],
+      "year": 2023,
+      "poster": "/iuFNMS8U5cb6xfzi51Dbkovj7vM.jpg",
+      "backdrop": "/mbYTRO33LJAgpCMrIn9ibiWHbMH.jpg",
+      "runtime": 114,
+      "genres": [
+        "Comedy",
+        "Adventure",
+        "Fantasy"
+      ],
+      "releaseDate": "2023-07-19",
+      "recognition": [
+        {
+          "body": "Academy Awards",
+          "category": "Best Picture",
+          "kind": "nominee",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "David Heyman, Margot Robbie, Tom Ackerley, and Robbie Brenner"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Picture"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Supporting Actor",
+          "kind": "nominee",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Ryan Gosling"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Supporting_Actor"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Supporting Actress",
+          "kind": "nominee",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "America Ferrera"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Supporting_Actress"
+        }
+      ],
+      "festivals": [],
+      "directors": [
+        "Greta Gerwig"
+      ],
+      "cast": [
+        "Margot Robbie",
+        "Ryan Gosling",
+        "America Ferrera",
+        "Ariana Greenblatt",
+        "Issa Rae",
+        "Kate McKinnon",
+        "Alexandra Shipp",
+        "Emma Mackey"
+      ]
+    },
+    {
+      "id": "registry:68026639-cb31-4e02-908b-c59a66f92270",
+      "tmdb": "466420",
+      "imdb": "tt5537002",
+      "title": "Killers of the Flower Moon",
+      "aliases": [
+        "Killers of the Flower Moon"
+      ],
+      "year": 2023,
+      "poster": "/dB6Krk806zeqd0YNp2ngQ9zXteH.jpg",
+      "backdrop": "/1X7vow16X7CnCoexXh4H4F2yDJv.jpg",
+      "runtime": 206,
+      "genres": [
+        "Crime",
+        "History",
+        "Drama"
+      ],
+      "releaseDate": "2023-10-18",
+      "recognition": [
+        {
+          "body": "Academy Awards",
+          "category": "Best Actress",
+          "kind": "nominee",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Lily Gladstone"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Actress"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Director",
+          "kind": "nominee",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Martin Scorsese"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Director"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Picture",
+          "kind": "nominee",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Dan Friedkin, Bradley Thomas, Martin Scorsese, and Daniel Lupi"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Picture"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Supporting Actor",
+          "kind": "nominee",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Robert De Niro"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Supporting_Actor"
+        }
+      ],
+      "festivals": [],
+      "directors": [
+        "Martin Scorsese"
+      ],
+      "cast": [
+        "Leonardo DiCaprio",
+        "Robert De Niro",
+        "Lily Gladstone",
+        "Jesse Plemons",
+        "Tantoo Cardinal",
+        "John Lithgow",
+        "Brendan Fraser",
+        "Cara Jade Myers"
+      ]
+    },
+    {
+      "id": "registry:7f345fab-4999-445e-afb1-79776b0da806",
+      "tmdb": "523607",
+      "imdb": "tt5535276",
+      "title": "Maestro",
+      "aliases": [
+        "Maestro"
+      ],
+      "year": 2023,
+      "poster": "/kxj7rMco6RNYsVcNwuGAIlfWu64.jpg",
+      "backdrop": "/et0G74BxoBgNQEZBkUcVhsgeRFF.jpg",
+      "runtime": 129,
+      "genres": [
+        "Drama",
+        "Romance",
+        "Music"
+      ],
+      "releaseDate": "2023-11-22",
+      "recognition": [
+        {
+          "body": "Academy Awards",
+          "category": "Best Actor",
+          "kind": "nominee",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Bradley Cooper"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Actor"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Actress",
+          "kind": "nominee",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Carey Mulligan"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Actress"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Picture",
+          "kind": "nominee",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Bradley Cooper, Steven Spielberg, Fred Berner, Amy Durning, and Kristie Macosko Krieger"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Picture"
+        }
+      ],
+      "festivals": [],
+      "directors": [
+        "Bradley Cooper"
+      ],
+      "cast": [
+        "Carey Mulligan",
+        "Bradley Cooper",
+        "Matt Bomer",
+        "Vincenzo Amato",
+        "Greg Hildreth",
+        "Michael Urie",
+        "Brian Klugman",
+        "Nick Blaemire"
+      ]
+    },
+    {
+      "id": "registry:5c0eb5d5-fe3e-4dd1-95e3-892962ae7655",
+      "tmdb": "872585",
+      "imdb": "tt15398776",
+      "title": "Oppenheimer",
+      "aliases": [
+        "Oppenheimer"
+      ],
+      "year": 2023,
+      "poster": "/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
+      "backdrop": "/neeNHeXjMF5fXoCJRsOmkNGC7q.jpg",
+      "runtime": 181,
+      "genres": [
+        "Drama",
+        "History"
+      ],
+      "releaseDate": "2023-07-19",
+      "recognition": [
+        {
+          "body": "Academy Awards",
+          "category": "Best Actor",
+          "kind": "nominee",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Cillian Murphy"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Actor"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Actor",
+          "kind": "winner",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Cillian Murphy"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Actor"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Director",
+          "kind": "nominee",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Christopher Nolan"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Director"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Director",
+          "kind": "winner",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Christopher Nolan"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Director"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Picture",
+          "kind": "nominee",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Emma Thomas, Charles Roven, and Christopher Nolan"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Picture"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Picture",
+          "kind": "winner",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Emma Thomas, Charles Roven, and Christopher Nolan"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Picture"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Supporting Actor",
+          "kind": "nominee",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Robert Downey Jr."
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Supporting_Actor"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Supporting Actor",
+          "kind": "winner",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Robert Downey Jr."
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Supporting_Actor"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Supporting Actress",
+          "kind": "nominee",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Emily Blunt"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Supporting_Actress"
+        }
+      ],
+      "festivals": [],
+      "directors": [
+        "Christopher Nolan"
+      ],
+      "cast": [
+        "Cillian Murphy",
+        "Emily Blunt",
+        "Matt Damon",
+        "Robert Downey Jr.",
+        "Florence Pugh",
+        "Josh Hartnett",
+        "Casey Affleck",
+        "Rami Malek"
+      ]
+    },
+    {
+      "id": "registry:5e13c35f-46bc-4d59-acf5-40c723d7404e",
+      "tmdb": "666277",
+      "imdb": "tt13238346",
+      "title": "Past Lives",
+      "aliases": [
+        "Past Lives"
+      ],
+      "year": 2023,
+      "poster": "/k3waqVXSnvCZWfJYNtdamTgTtTA.jpg",
+      "backdrop": "/7HR38hMBl23lf38MAN63y4pKsHz.jpg",
+      "runtime": 106,
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "releaseDate": "2023-06-02",
+      "recognition": [
+        {
+          "body": "Academy Awards",
+          "category": "Best Picture",
+          "kind": "nominee",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "David Hinojosa, Christine Vachon, and Pamela Koffler"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Picture"
+        }
+      ],
+      "festivals": [],
+      "directors": [],
+      "cast": []
+    },
+    {
+      "id": "registry:82406a42-512d-4274-bdba-c776bc81af75",
+      "tmdb": "792307",
+      "imdb": "tt14230458",
+      "title": "Poor Things",
+      "aliases": [
+        "Poor Things"
+      ],
+      "year": 2023,
+      "poster": "/kCGlIMHnOm8JPXq3rXM6c5wMxcT.jpg",
+      "backdrop": "/zh6IdheEYinU4TPtorWsjx6qPQE.jpg",
+      "runtime": 141,
+      "genres": [
+        "Science Fiction",
+        "Romance",
+        "Comedy"
+      ],
+      "releaseDate": "2023-12-07",
+      "recognition": [
+        {
+          "body": "Academy Awards",
+          "category": "Best Actress",
+          "kind": "nominee",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Emma Stone"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Actress"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Actress",
+          "kind": "winner",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Emma Stone"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Actress"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Director",
+          "kind": "nominee",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Yorgos Lanthimos"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Director"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Picture",
+          "kind": "nominee",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Ed Guiney, Andrew Lowe, Yorgos Lanthimos, and Emma Stone"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Picture"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Supporting Actor",
+          "kind": "nominee",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Mark Ruffalo"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Supporting_Actor"
+        }
+      ],
+      "festivals": [],
+      "directors": [
+        "Yorgos Lanthimos"
+      ],
+      "cast": [
+        "Emma Stone",
+        "Mark Ruffalo",
+        "Willem Dafoe",
+        "Ramy Youssef",
+        "Christopher Abbott",
+        "Suzy Bemba",
+        "Jerrod Carmichael",
+        "Kathryn Hunter"
+      ]
+    },
+    {
+      "id": "registry:3add0c8e-aacb-46bb-96ec-5cf273befdac",
+      "tmdb": "840430",
+      "imdb": "tt14849194",
+      "title": "The Holdovers",
+      "aliases": [
+        "The Holdovers"
+      ],
+      "year": 2023,
+      "poster": "/VHSzNBTwxV8vh7wylo7O9CLdac.jpg",
+      "backdrop": "/A99WMiz0ASpH9coOFrxSEuwTWx0.jpg",
+      "runtime": 133,
+      "genres": [
+        "Drama",
+        "Comedy"
+      ],
+      "releaseDate": "2023-10-27",
+      "recognition": [
+        {
+          "body": "Academy Awards",
+          "category": "Best Actor",
+          "kind": "nominee",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Paul Giamatti"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Actor"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Picture",
+          "kind": "nominee",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Mark Johnson"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Picture"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Supporting Actress",
+          "kind": "nominee",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Da'Vine Joy Randolph"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Supporting_Actress"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Supporting Actress",
+          "kind": "winner",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Da'Vine Joy Randolph"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Supporting_Actress"
+        }
+      ],
+      "festivals": [],
+      "directors": [
+        "Alexander Payne"
+      ],
+      "cast": [
+        "Paul Giamatti",
+        "Dominic Sessa",
+        "Da'Vine Joy Randolph",
+        "Carrie Preston",
+        "Brady Hepner",
+        "Ian Dolley",
+        "Jim Kaplan",
+        "Michael Provost"
+      ]
+    },
+    {
+      "id": "registry:a7a09da6-0cd8-45a5-8e63-2b1715c90a34",
+      "tmdb": "467244",
+      "imdb": "tt7160372",
+      "title": "The Zone of Interest",
+      "aliases": [
+        "The Zone of Interest"
+      ],
+      "year": 2023,
+      "poster": "/hUu9zyZmDd8VZegKi1iK1Vk0RYS.jpg",
+      "backdrop": "/pnTSOKcYnvdpQNQElAtJM1rWOxH.jpg",
+      "runtime": 105,
+      "genres": [
+        "Drama",
+        "History",
+        "War"
+      ],
+      "releaseDate": "2023-12-15",
+      "recognition": [
+        {
+          "body": "Academy Awards",
+          "category": "Best Director",
+          "kind": "nominee",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "Jonathan Glazer"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Director"
+        },
+        {
+          "body": "Academy Awards",
+          "category": "Best Picture",
+          "kind": "nominee",
+          "date": "2024-03-10",
+          "source": "https://www.oscars.org/oscars/ceremonies/2024",
+          "recipients": [
+            "James Wilson"
+          ],
+          "registrySource": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Picture"
+        }
+      ],
+      "festivals": [],
+      "directors": [
+        "Jonathan Glazer"
+      ],
+      "cast": [
+        "Christian Friedel",
+        "Sandra Hüller",
+        "Johann Karthaus",
+        "Luis Noah Witte",
+        "Nele Ahrensmeier",
+        "Lilli Falk",
+        "Anastazja Drobniak",
+        "Cecylia Pekala"
+      ]
+    }
+  ],
+  "editorial": [
+    {
+      "tmdb": "965150",
+      "imdb": "tt19770238",
+      "registryId": "100f68cb-7b77-46b5-904d-b30d1666fead",
+      "title": "Aftersun",
+      "year": 2022,
+      "runtime": 101,
+      "genres": [
+        "Drama"
+      ],
+      "directors": [
+        "Charlotte Wells"
+      ],
+      "cast": [
+        "Paul Mescal",
+        "Frankie Corio"
+      ],
+      "poster": "/evKz85EKouVbIr51zy5fOtpNRPg.jpg",
+      "backdrop": "/4jdduww9j5RyzO4ITRcuBFhqNN1.jpg",
+      "identitySource": "https://www.filmlinc.org/films/aftersun/",
+      "id": "registry:100f68cb-7b77-46b5-904d-b30d1666fead",
+      "registryStatus": "active",
+      "aliases": [],
+      "festivals": [],
+      "recognition": [],
+      "releaseDate": null,
+      "metadataSource": "https://www.themoviedb.org/movie/965150"
+    },
+    {
+      "tmdb": "976893",
+      "imdb": "tt27503384",
+      "registryId": "9bc41852-d39e-4522-9b21-2a950ba2f80d",
+      "title": "Perfect Days",
+      "year": 2023,
+      "runtime": 124,
+      "genres": [
+        "Drama"
+      ],
+      "directors": [
+        "Wim Wenders"
+      ],
+      "cast": [
+        "Koji Yakusho",
+        "Tokio Emoto",
+        "Arisa Nakano"
+      ],
+      "poster": "/tvUHVSTJV9ITON3oyHaWp7oaAc8.jpg",
+      "backdrop": "/7WBIaphEm09Z8WFBo85kWGxYYkk.jpg",
+      "identitySource": "https://www.festival-cannes.com/en/f/perfect-days/",
+      "id": "registry:9bc41852-d39e-4522-9b21-2a950ba2f80d",
+      "registryStatus": "active",
+      "aliases": [],
+      "festivals": [],
+      "recognition": [],
+      "releaseDate": null,
+      "metadataSource": "https://www.themoviedb.org/movie/976893"
+    },
+    {
+      "tmdb": "370755",
+      "imdb": "tt5247022",
+      "registryId": null,
+      "title": "Paterson",
+      "year": 2016,
+      "runtime": 118,
+      "genres": [
+        "Drama"
+      ],
+      "directors": [
+        "Jim Jarmusch"
+      ],
+      "cast": [
+        "Adam Driver",
+        "Golshifteh Farahani"
+      ],
+      "poster": "/AuJ1ZlfqwuAr9H5Qr1U9KILylse.jpg",
+      "backdrop": "/5Bk7kYSKAuNrxI5BXpDqlsln2P0.jpg",
+      "identitySource": "https://www.festival-cannes.com/en/f/paterson/",
+      "id": "tmdb:370755",
+      "registryStatus": "provider",
+      "aliases": [],
+      "festivals": [],
+      "recognition": [],
+      "releaseDate": null,
+      "metadataSource": "https://www.themoviedb.org/movie/370755"
+    },
+    {
+      "tmdb": "153",
+      "imdb": "tt0335266",
+      "registryId": "5e0d13c6-f5ac-48fc-b5f8-a99eed6dadb5",
+      "title": "Lost in Translation",
+      "year": 2003,
+      "runtime": 102,
+      "genres": [
+        "Drama",
+        "Comedy",
+        "Romance"
+      ],
+      "directors": [
+        "Sofia Coppola"
+      ],
+      "cast": [
+        "Bill Murray",
+        "Scarlett Johansson",
+        "Giovanni Ribisi",
+        "Anna Faris"
+      ],
+      "poster": "/3jCLmYDIIiSMPujbwygNpqdpM8N.jpg",
+      "backdrop": "/6ITVHoipvxAS8luzKtHTbPaHLtT.jpg",
+      "identitySource": "https://www.focusfeatures.com/lost_in_translation",
+      "id": "registry:5e0d13c6-f5ac-48fc-b5f8-a99eed6dadb5",
+      "registryStatus": "active",
+      "aliases": [],
+      "festivals": [],
+      "recognition": [],
+      "releaseDate": null,
+      "metadataSource": "https://www.themoviedb.org/movie/153"
+    },
+    {
+      "tmdb": "414453",
+      "imdb": "tt5990474",
+      "registryId": "41646267-ec7d-42c1-8d43-f4dc9149bf49",
+      "title": "Columbus",
+      "year": 2017,
+      "runtime": 104,
+      "genres": [
+        "Drama"
+      ],
+      "directors": [
+        "Kogonada"
+      ],
+      "cast": [
+        "John Cho",
+        "Haley Lu Richardson",
+        "Parker Posey",
+        "Rory Culkin",
+        "Michelle Forbes"
+      ],
+      "poster": "/3ZE5Wl3CdfUH4BkWRmyMKPHkWHx.jpg",
+      "backdrop": "/xN88RKXxjPAcQsdBz6XavZ00PFh.jpg",
+      "identitySource": "https://www.sundance.org/case-studies/creative-distribution/columbus/",
+      "id": "registry:41646267-ec7d-42c1-8d43-f4dc9149bf49",
+      "registryStatus": "provisional",
+      "aliases": [],
+      "festivals": [],
+      "recognition": [],
+      "releaseDate": null,
+      "metadataSource": "https://www.themoviedb.org/movie/414453"
+    },
+    {
+      "tmdb": "340487",
+      "imdb": "tt4468634",
+      "registryId": null,
+      "title": "Certain Women",
+      "year": 2016,
+      "runtime": 107,
+      "genres": [
+        "Drama"
+      ],
+      "directors": [
+        "Kelly Reichardt"
+      ],
+      "cast": [
+        "Laura Dern",
+        "Michelle Williams",
+        "Lily Gladstone",
+        "Kristen Stewart"
+      ],
+      "poster": "/jIfW4p27B30zSfGCohB2S4cTRz4.jpg",
+      "backdrop": "/rq63u5290HJ6k42J5Mfi8KNu8Rl.jpg",
+      "identitySource": "https://www.filmlinc.org/films/certain-women/",
+      "id": "tmdb:340487",
+      "registryStatus": "provider",
+      "aliases": [],
+      "festivals": [],
+      "recognition": [],
+      "releaseDate": null,
+      "metadataSource": "https://www.themoviedb.org/movie/340487"
+    }
+  ],
+  "exclusions": []
+}

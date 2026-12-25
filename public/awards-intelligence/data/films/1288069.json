@@ -20,7 +20,7 @@
         "status": "inferred"
       },
       {
-        "evidence": "Principal cast listed: Genden Phuntsok, Tom Hiddleston, Willem Dafoe, Caitr\u00edona Balfe",
+        "evidence": "Principal cast listed: Genden Phuntsok, Tom Hiddleston, Willem Dafoe, Caitríona Balfe",
         "source": "cast_interest",
         "status": "verified"
       },
@@ -183,18 +183,9 @@
   },
   "festival": {
     "awards_received": [],
-    "display_status": "Official Selection",
-    "festival_history": [
-      {
-        "festival_name": "TIFF",
-        "festival_year": 2026,
-        "last_updated": "2026-08-16T00:00:00Z",
-        "section": "Gala Presentations",
-        "signal": "Festival selection recovered from authoritative secondary reproduction after official detail page access was blocked.",
-        "source_url": "https://en.wikipedia.org/wiki/2026_Toronto_International_Film_Festival"
-      }
-    ],
-    "festival_status": "Official Selection",
+    "display_status": "",
+    "festival_history": [],
+    "festival_status": "",
     "premiere_type": ""
   },
   "film_identity": {
@@ -217,7 +208,6 @@
     "release_date": "2026-10-09",
     "release_display": "In theaters Oct. 9",
     "runtime": 126,
-    "synopsis": "A determined man embarks on a high-stakes quest\u2014and defies seemingly impossible odds\u2014to fulfill his dream of being the first to reach the summit of Mount Everest.",
     "title": "Tenzing",
     "tmdb_id": "1288069"
   },
@@ -273,8 +263,8 @@
     "generated_at": "slice57_current_discovery_enrichment",
     "profile_version": "phase6a_registry_canonical_id_bridge_slice57_enriched",
     "registry": {
-      "discovery_sources": "TIFF",
-      "source_paths": "https://en.wikipedia.org/wiki/2026_Toronto_International_Film_Festival"
+      "discovery_sources": "",
+      "source_paths": ""
     },
     "source_data_date": "2026-07-20"
   },
@@ -396,7 +386,7 @@
         "role": "actor"
       },
       {
-        "name": "Caitr\u00edona Balfe",
+        "name": "Caitríona Balfe",
         "role": "actor"
       },
       {
@@ -564,7 +554,7 @@
       "Genden Phuntsok",
       "Tom Hiddleston",
       "Willem Dafoe",
-      "Caitr\u00edona Balfe",
+      "Caitríona Balfe",
       "Thinley Lhamo"
     ],
     "producers": [],

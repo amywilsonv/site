@@ -1,6 +1,6 @@
 const view = document.getElementById("filmView");
 const SCREENING_ROOM_NAV = {
-  home: { key: "home", label: "Spotlight", href: "/screening-room/" },
+  home: { key: "home", label: "Discover", href: "/screening-room/" },
   discover: { key: "discover", label: "Discover", href: "/screening-room/#discover" },
   awards: { key: "awards", label: "Awards Intelligence", href: "/screening-room/#awards-intelligence" },
   about: { key: "about", label: "About", href: "/screening-room/#about" },

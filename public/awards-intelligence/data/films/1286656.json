@@ -191,18 +191,9 @@
   },
   "festival": {
     "awards_received": [],
-    "display_status": "Official Selection",
-    "festival_history": [
-      {
-        "festival_name": "TIFF",
-        "festival_year": 2026,
-        "last_updated": "2026-08-16T00:00:00Z",
-        "section": "Special Presentations",
-        "signal": "Festival selection recovered from authoritative secondary reproduction after official detail page access was blocked.",
-        "source_url": "https://en.wikipedia.org/wiki/2026_Toronto_International_Film_Festival"
-      }
-    ],
-    "festival_status": "Official Selection",
+    "display_status": "",
+    "festival_history": [],
+    "festival_status": "",
     "premiere_type": ""
   },
   "film_identity": {
@@ -224,7 +215,6 @@
     "release_date": "2026-11-13",
     "release_display": "In theaters Nov. 13",
     "runtime": 0,
-    "synopsis": "The electrifying true story about an unknown actor with an unshakable belief that he wasn't just meant to write Rocky\u2014he was meant to be Rocky Balboa. Told \"no\" at every turn, Sylvester Stallone bets everything on himself, holding the line on playing the lead against seemingly impossible odds.",
     "title": "I Play Rocky",
     "tmdb_id": "1286656"
   },
@@ -292,8 +282,8 @@
     "generated_at": "slice57_current_discovery_enrichment",
     "profile_version": "phase6a_registry_canonical_id_bridge_slice57_enriched",
     "registry": {
-      "discovery_sources": "TIFF",
-      "source_paths": "https://en.wikipedia.org/wiki/2026_Toronto_International_Film_Festival"
+      "discovery_sources": "",
+      "source_paths": ""
     },
     "source_data_date": "2026-07-20"
   },
