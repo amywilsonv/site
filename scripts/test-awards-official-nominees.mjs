@@ -23,7 +23,7 @@ test("the existing V3 permission and the handoff switch are both required", () =
 
 test("a complete Academy announcement produces an alphabetical list with no predictions", () => {
   const result = parseOfficialNominees(fixture, after);
-  assert.deepEqual(result, { titles: [...fixture.titles].reverse(), announcementUrl: academyCeremonyUrl });
+  assert.deepEqual(result, { titles: [...fixture.titles].reverse(), announcementUrl: academyCeremonyUrl, announcedAt: fixture.announcedAt });
   assert.equal(fixture.titles[0], "Fixture J");
 });
 
@@ -34,6 +34,7 @@ test("missing, partial, duplicate, premature or unofficial data stays pending", 
     { season: 2025 },
     { category: "Best Director" },
     { announcedAt: "2027-01-21" },
+    { announcedAt: "2027-01-21T04:59:59Z" },
     { announcementUrl: "https://www.oscars.org.example.com/oscars/ceremonies/2027" },
     { announcementUrl: "https://www.oscars.org/oscars/ceremonies/2026" },
     { titles: fixture.titles.slice(1) },

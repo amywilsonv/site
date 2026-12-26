@@ -1,5 +1,5 @@
 const local = "https://screening-room.local";
-const filmOrigins = /^\/screening-room(?:\/(?:library|awards|collections\/[a-z0-9-]+|festivals(?:\/[a-z0-9-]+)*)?)?\/?$/;
+const filmOrigins = /^\/screening-room(?:\/(?:library|awards(?:\/nomination-forecast)?|collections\/[a-z0-9-]+|festivals(?:\/[a-z0-9-]+)*)?)?\/?$/;
 
 export const fullRankings = "/screening-room/awards#full-rankings";
 

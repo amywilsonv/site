@@ -1,4 +1,5 @@
 import { readFile, realpath } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { join, sep } from "node:path";
 
 export const academyCeremonyUrl = "https://www.oscars.org/oscars/ceremonies/2027";
@@ -16,7 +17,7 @@ export function parseOfficialNominees(value: unknown, now = Date.now()) {
       || !/T.*(?:Z|[+-]\d{2}:\d{2})$/.test(row.announcedAt)) return null;
 
   const announced = Date.parse(row.announcedAt);
-  if (!(announced >= Date.parse("2027-01-01T00:00:00-08:00") && announced <= now)) return null;
+  if (!(announced >= Date.parse("2027-01-21T00:00:00-05:00") && announced <= now)) return null;
 
   let source: URL;
   try { source = new URL(row.announcementUrl); } catch { return null; }
@@ -28,14 +29,19 @@ export function parseOfficialNominees(value: unknown, now = Date.now()) {
       || !row.titles.every((title): title is string => typeof title === "string" && !!title.trim())) return null;
   const titles = row.titles.map(title => title.trim());
   if (new Set(titles.map(title => title.toLowerCase().normalize())).size !== titles.length) return null;
-  return { titles: titles.sort(new Intl.Collator("en").compare), announcementUrl: source.href };
+  return { titles: titles.sort(new Intl.Collator("en").compare), announcementUrl: source.href, announcedAt: row.announcedAt };
 }
 
 export async function loadOfficialNominees() {
+  const pin = process.env.SCREENING_ROOM_V3_OFFICIAL_NOMINEES_SHA256;
+  if (!pin || !/^[a-f0-9]{64}$/.test(pin)) return null;
   try {
-    const path = await realpath(join(process.cwd(), "data/screening-room/official-best-picture-nominees.json"));
-    if (path.split(sep).includes("public")) return null;
-    return parseOfficialNominees(JSON.parse(await readFile(path, "utf8")));
+    const directory = await realpath(join(process.cwd(), "data/screening-room"));
+    const path = await realpath(join(directory, "official-best-picture-nominees.json"));
+    if (!path.startsWith(directory + sep) || path.split(sep).includes("public")) return null;
+    const body = await readFile(path);
+    if (body.length > 16_384 || createHash("sha256").update(body).digest("hex") !== pin) return null;
+    return parseOfficialNominees(JSON.parse(body.toString("utf8")));
   } catch {
     return null;
   }

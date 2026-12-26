@@ -1,9 +1,13 @@
 import { redirect } from "next/navigation";
 import { Preview } from "../../awards-preview/preview";
 import { loadForecast, rehearsalEnabled, viewData, type ForecastQuery } from "../../forecast-data";
-import { academyCeremonyUrl, loadOfficialNominees, officialNomineesModeEnabled } from "../../official-nominees";
+import { loadOfficialNominees, officialNomineesModeEnabled } from "../../official-nominees";
 import { ScreeningRoomFrame } from "../../screening-room-frame";
-import { hostedPreviewFixtureEnabled } from "../../hosted-preview-fixture";
+import { buildHostedPreviewFixture, hostedPreviewFixtureEnabled } from "../../hosted-preview-fixture";
+import { BigSix } from "../../big-six/big-six";
+import { archiveHref, sealedEvaluation } from "../../big-six/evaluation-archive";
+import { publicationPolicy } from "../../big-six/contract";
+import { loadApprovedBigSix, loadBigSixReview } from "../../big-six/review-data";
 import { filmHref, forecastWork } from "../../catalog";
 import { safeFilmOrigin } from "../../../../../public/awards-intelligence/screening-room-context.mjs";
 import s from "../../awards-preview/preview.module.css";
@@ -11,22 +15,40 @@ import s from "../../awards-preview/preview.module.css";
 export const dynamic = "force-dynamic";
 export function generateMetadata() {
   return { title: "Awards Intelligence", robots: rehearsalEnabled() || hostedPreviewFixtureEnabled()
+      || publicationPolicy(process.env).localReview
     ? { index: false, follow: false } : undefined };
 }
 
-export default async function Awards({ searchParams }: { searchParams: Promise<ForecastQuery> }) {
-  if (officialNomineesModeEnabled()) {
-    const official = await loadOfficialNominees();
+export default async function Awards({ searchParams }: { searchParams: Promise<ForecastQuery & { bigSix?: string; checkpoint?: string }> }) {
+  const query = await searchParams;
+  if (publicationPolicy(process.env).localReview) {
+    if (query.bigSix === "pre") return <Preview data={viewData(buildHostedPreviewFixture(), {})} query={{}} />;
+    if (query.bigSix === "historical" || query.bigSix === "historical-tie" || query.bigSix === "synthetic") {
+      const review = await loadBigSixReview(query.bigSix);
+      if (review) return <BigSix data={review} requestedCategory={query.category} requestedCheckpoint={query.checkpoint} />;
+    }
+  }
+  const official = officialNomineesModeEnabled() ? await loadOfficialNominees() : null;
+  if (official) {
+    const integrated = await loadApprovedBigSix(official);
+    if (integrated) {
+      const at = Date.now();
+      const forecast = await loadForecast("canonical");
+      const archive = sealedEvaluation(integrated, forecast);
+      return <BigSix data={archive ? integrated : { ...integrated, evaluation: null }}
+        requestedCategory={query.category} requestedCheckpoint={query.checkpoint} asOf={at}
+        archiveHref={archive ? archiveHref : undefined} evaluationCards={archive?.cards}
+        closeReached={integrated.milestones.some(m => m.checkpoint === "final_voting_close" && Date.parse(m.at) <= at)} />;
+    }
     return <ScreeningRoomFrame navigation={null}><div className={s.shell}>
       <h1>Best Picture nominees</h1>
       <section className={s.content} aria-label="Academy nominations">
-        {official ? <ul>{official.titles.map(title => <li key={title}>{title}</li>)}</ul>
-          : <p>The Academy’s Best Picture list will appear here once we’ve verified the announcement.</p>}
-        <p><a href={official?.announcementUrl ?? academyCeremonyUrl}>Official Academy results</a></p>
+        <ul>{official.titles.map(title => <li key={title}>{title}</li>)}</ul>
+        <p><a href={official.announcementUrl}>Official Academy results</a></p>
       </section>
     </div></ScreeningRoomFrame>;
   }
-  const [data, query] = await Promise.all([loadForecast("canonical"), searchParams]);
+  const data = await loadForecast("canonical");
   if (!data) {
     const params = new URLSearchParams();
     for (const [key, values] of Object.entries(query)) {

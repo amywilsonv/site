@@ -4,8 +4,22 @@ import { verifyFestivalCandidate } from "./src/lib/festival-candidate-build.mjs"
 
 const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
-    "/screening-room/awards": ["./data/screening-room/approved-forecast.json", "./data/screening-room/official-best-picture-nominees.json"],
-    "/screening-room/forecast-status": ["./data/screening-room/approved-forecast.json"],
+    "/screening-room/awards": [
+      "./data/screening-room/approved-forecast.json",
+      "./data/screening-room/official-best-picture-nominees.json",
+      "./data/screening-room/approved-big-six.json",
+      "./data/screening-room/approved-big-six-rankings.json",
+    ],
+    "/screening-room/awards/nomination-forecast": [
+      "./data/screening-room/approved-forecast.json",
+      "./data/screening-room/official-best-picture-nominees.json",
+      "./data/screening-room/approved-big-six.json",
+      "./data/screening-room/approved-big-six-rankings.json",
+    ],
+    "/screening-room/forecast-status": [
+      "./data/screening-room/approved-forecast.json",
+      "./data/screening-room/official-best-picture-nominees.json",
+    ],
     "/screening-room/library": ["./public/awards-intelligence/data/search_index.json", "./public/awards-intelligence/data/discovery_discover.json"],
     "/screening-room/recommendations": ["./public/awards-intelligence/data/search_index.json", "./public/awards-intelligence/data/discovery_discover.json"],
     "/screening-room/find-a-film": [
