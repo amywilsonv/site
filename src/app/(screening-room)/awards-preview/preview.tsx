@@ -8,7 +8,6 @@ import { ScreeningRoomFrame } from "../screening-room-frame";
 import { EditorialFeature, EditorialStill } from "./editorial-feature";
 import { filmBackdrop, pictureNominationSlots, type buildAwardsDispatch, type buildEditorialChanges, type EditorialStory } from "./editorial-data";
 import { PosterStrip } from "./poster-strip";
-import { fixtureArtwork } from "../hosted-preview-fixture";
 import type { ForecastQuery } from "../forecast-data";
 import { bestPictureLeaders, shortUpdate } from "./forecast-display.mjs";
 import e from "./editorial.module.css";
@@ -56,8 +55,7 @@ const programmeMonth = new Intl.DateTimeFormat("en-US", { month: "short", timeZo
 const filmUrl = (path: string, id: string, back = path) => `${path}?${new URLSearchParams({
   film: id, back,
 })}`;
-const image = (path: string | null, size: string) => path === fixtureArtwork ? path :
-  path ? `https://image.tmdb.org/t/p/${size}${path}` : undefined;
+const image = (path: string | null, size: string) =>  path ? `https://image.tmdb.org/t/p/${size}${path}` : undefined;
 const resultLabels: Record<string, string> = { nominee: "Nominated", winner: "Won", selection: "Selected", honoree: "Selected", prize: "Prize" };
 const changeLabels: Record<string, string> = {
   MODEL_VERSION_CHANGED: "Forecast methodology updated",

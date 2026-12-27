@@ -60,9 +60,6 @@ const artDirection: Record<string, ArtDirection> = {
 };
 
 export function filmBackdrop(film: Pick<Film, "id" | "backdrop">, size: "w780" | "w1280" = "w1280"): Artwork | null {
-  if (film.id.startsWith("fixture:") && film.backdrop === "/screening-room-preview-fixture.svg") {
-    return { url: film.backdrop, position: "center", mobilePosition: "center", illustration: true };
-  }
   const direction = artDirection[film.id];
   const candidates = [direction?.backdrop, film.backdrop];
   const path = candidates.find(value => value && /^\/[A-Za-z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(value));

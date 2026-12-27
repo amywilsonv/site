@@ -2,7 +2,6 @@ import { readFile, realpath } from "node:fs/promises";
 import { isAbsolute, join, sep } from "node:path";
 import type { PreviewData } from "./awards-preview/preview";
 import { buildAwardsDispatch, buildEditorialChanges, buildEditorialStories, displayFilmTitle } from "./awards-preview/editorial-data";
-import { buildHostedPreviewFixture, hostedPreviewFixtureEnabled } from "./hosted-preview-fixture";
 import { bestPictureLeaders, shortUpdate } from "./awards-preview/forecast-display.mjs";
 
 export type ForecastQuery = { view?: string; film?: string; category?: string; back?: string;
@@ -14,7 +13,6 @@ export function rehearsalEnabled() {
 }
 
 export async function loadForecast(mode: "private" | "canonical"): Promise<PreviewData | null> {
-  if (mode === "canonical" && hostedPreviewFixtureEnabled()) return buildHostedPreviewFixture();
   const publicMode = mode === "canonical" && !rehearsalEnabled();
   const path = publicMode
     ? process.env.SCREENING_ROOM_V3_PUBLIC === "1" && join(process.cwd(), "data/screening-room/approved-forecast.json")

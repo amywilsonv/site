@@ -1,20 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { buildAwardsDispatch, buildEditorialChanges, buildEditorialStories, buildRankingChanges, displayFilmTitle, filmBackdrop } from "../src/app/(screening-room)/awards-preview/editorial-data.ts";
-import { buildHostedPreviewFixture, hostedPreviewFixtureEnabled } from "../src/app/(screening-room)/hosted-preview-fixture.ts";
-
-test("synthetic data is confined to the named Vercel preview branch", () => {
-  const env = { VERCEL_ENV: "preview", VERCEL_GIT_COMMIT_REF: "release/awards-v3-preview" };
-  assert(hostedPreviewFixtureEnabled(env));
-  assert(!hostedPreviewFixtureEnabled({ ...env, SCREENING_ROOM_V3_PUBLIC: "1" }));
-  assert(!hostedPreviewFixtureEnabled({ ...env, VERCEL_ENV: "production" }));
-  assert(!hostedPreviewFixtureEnabled({ ...env, VERCEL_GIT_COMMIT_REF: "main" }));
-  assert(!hostedPreviewFixtureEnabled({}));
-  const data = buildHostedPreviewFixture();
-  assert(data.fixture);
-  assert.equal(data.films.length, 30);
-  assert(data.films.every(film => film.id.startsWith("fixture:")));
-  assert.equal(buildRankingChanges(data, 10).items.length, 2);
+test("a legacy preview illustration cannot serve as forecast artwork", () => {
+  assert.equal(filmBackdrop({ id: "fixture:1", backdrop: "/screening-room-preview-fixture.svg" }), null);
 });
 
 const globes = {

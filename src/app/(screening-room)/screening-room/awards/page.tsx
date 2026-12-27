@@ -3,7 +3,6 @@ import { Preview } from "../../awards-preview/preview";
 import { loadForecast, rehearsalEnabled, viewData, type ForecastQuery } from "../../forecast-data";
 import { loadOfficialNominees, officialNomineesModeEnabled } from "../../official-nominees";
 import { ScreeningRoomFrame } from "../../screening-room-frame";
-import { buildHostedPreviewFixture, hostedPreviewFixtureEnabled } from "../../hosted-preview-fixture";
 import { BigSix } from "../../big-six/big-six";
 import { archiveHref, sealedEvaluation } from "../../big-six/evaluation-archive";
 import { publicationPolicy } from "../../big-six/contract";
@@ -14,7 +13,7 @@ import s from "../../awards-preview/preview.module.css";
 
 export const dynamic = "force-dynamic";
 export function generateMetadata() {
-  return { title: "Awards Intelligence", robots: rehearsalEnabled() || hostedPreviewFixtureEnabled()
+  return { title: "Awards Intelligence", robots: rehearsalEnabled()
       || publicationPolicy(process.env).localReview
     ? { index: false, follow: false } : undefined };
 }
@@ -22,7 +21,6 @@ export function generateMetadata() {
 export default async function Awards({ searchParams }: { searchParams: Promise<ForecastQuery & { bigSix?: string; checkpoint?: string }> }) {
   const query = await searchParams;
   if (publicationPolicy(process.env).localReview) {
-    if (query.bigSix === "pre") return <Preview data={viewData(buildHostedPreviewFixture(), {})} query={{}} />;
     if (query.bigSix === "historical" || query.bigSix === "historical-tie" || query.bigSix === "synthetic") {
       const review = await loadBigSixReview(query.bigSix);
       if (review) return <BigSix data={review} requestedCategory={query.category} requestedCheckpoint={query.checkpoint} />;
